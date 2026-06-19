@@ -42,5 +42,5 @@ These readme.md files use markdown. You may find further documentation about mar
 
 ## Authors
 
-Alfredo Ferreira
-Rita Barbosa
+* Alfredo Ferreira
+* Rita Barbosa
