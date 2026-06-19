@@ -1,0 +1,808 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Allocations="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Allocations" xmlns:Blocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks" xmlns:ConstraintBlocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/ConstraintBlocks" xmlns:PortsAndFlows="http://www.eclipse.org/papyrus/sysml/1.6/SysML/PortsAndFlows" xmlns:Requirements="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Requirements" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Allocations http://www.eclipse.org/papyrus/sysml/1.6/SysML#//allocations http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML/ConstraintBlocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//constraintblocks http://www.eclipse.org/papyrus/sysml/1.6/SysML/PortsAndFlows http://www.eclipse.org/papyrus/sysml/1.6/SysML#//portsandflows http://www.eclipse.org/papyrus/sysml/1.6/SysML/Requirements http://www.eclipse.org/papyrus/sysml/1.6/SysML#//requirements">
+  <uml:Model xmi:id="_YHiTsLy2EfCK2KvOHPpSsw" name="WaterDistiller_Problem">
+    <packageImport xmi:type="uml:PackageImport" xmi:id="_YJOVwLy2EfCK2KvOHPpSsw">
+      <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+    </packageImport>
+    <packageImport xmi:type="uml:PackageImport" xmi:id="_YJQyALy2EfCK2KvOHPpSsw">
+      <importedPackage xmi:type="uml:Package" href="pathmap://SysML16_LIBRARIES/SysML-Standard-Library.uml#SysML.package_packagedElement_Libraries"/>
+    </packageImport>
+    <packagedElement xmi:type="uml:Package" xmi:id="_m1YBILy2EfCK2KvOHPpSsw" name="1 Problem Domain">
+      <packagedElement xmi:type="uml:Package" xmi:id="_sFdasLy2EfCK2KvOHPpSsw" name="1 Black Box">
+        <packagedElement xmi:type="uml:Package" xmi:id="_qqBaoLy6EfCK2KvOHPpSsw" name="1 Mission Statement" visibility="package">
+          <packagedElement xmi:type="uml:Class" xmi:id="_72o3AMRiEfCfiZ5kjMll5w" name="Mission Statements" visibility="private">
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_z8UscLy6EfCK2KvOHPpSsw" name="Safe Drinking Water">
+              <nestedClassifier xmi:type="uml:Class" xmi:id="_CyhrsLy7EfCK2KvOHPpSsw" name="Client Definition"/>
+            </nestedClassifier>
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_ULvaQLy7EfCK2KvOHPpSsw" name="Contaminated Sources"/>
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_6WeP8Ly7EfCL7qcm6fYelw" name="Need for Purifier"/>
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_GKwWULy8EfCL7qcm6fYelw" name="Not a Filter"/>
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_OAcgMLy8EfCL7qcm6fYelw" name="Economical Distiller">
+              <nestedClassifier xmi:type="uml:Class" xmi:id="_Trsy0Ly8EfCL7qcm6fYelw" name="Simple Distiller"/>
+              <nestedClassifier xmi:type="uml:Class" xmi:id="_UFNfALy8EfCL7qcm6fYelw" name="Project Scope (1)"/>
+            </nestedClassifier>
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_gTZTILy8EfCL7qcm6fYelw" name="Project Scope (2)"/>
+          </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_aezRsL2VEfCp2fAkOKsMqQ" name="2 System Context">
+          <packagedElement xmi:type="uml:Class" xmi:id="_xTlREL2VEfCp2fAkOKsMqQ" name="Water Source"/>
+          <packagedElement xmi:type="uml:Class" xmi:id="_3F51AL2VEfCp2fAkOKsMqQ" name="Distiller" useCase="_p4AI8L2YEfCp2fAkOKsMqQ">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_1yWWcML7EfCwvdfx8GDsNQ" name="dirty in" visibility="public" type="_S1CfAML7EfCwvdfx8GDsNQ" aggregation="composite">
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_YeDEAML9EfCwvdfx8GDsNQ" value="*"/>
+            </ownedAttribute>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_3MCtQML7EfCwvdfx8GDsNQ" name="heat in" type="_yWD1wML7EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_35vgwML7EfCwvdfx8GDsNQ" name="purified out" type="_qDeUgML7EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_51uFQML7EfCwvdfx8GDsNQ" name="sludge out" type="_wBOFUML7EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_U50S0ML-EfCwvdfx8GDsNQ" name="condenser" type="_OW70oML-EfCwvdfx8GDsNQ" aggregation="composite" association="_U5xPgML-EfCwvdfx8GDsNQ">
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_U50S0cL-EfCwvdfx8GDsNQ"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_U50S0sL-EfCwvdfx8GDsNQ" value="1"/>
+            </ownedAttribute>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_hBdaEsL-EfCwvdfx8GDsNQ" name="evaporator" type="_Ohqd8ML-EfCwvdfx8GDsNQ" aggregation="composite" association="_hBczAML-EfCwvdfx8GDsNQ">
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_hBeBIML-EfCwvdfx8GDsNQ"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_hBeBIcL-EfCwvdfx8GDsNQ" value="1"/>
+            </ownedAttribute>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_mAuJY8L-EfCwvdfx8GDsNQ" name="drain" type="_Or5_EML-EfCwvdfx8GDsNQ" aggregation="composite" association="_mAuJYML-EfCwvdfx8GDsNQ">
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_mAuwcML-EfCwvdfx8GDsNQ"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_mAuwccL-EfCwvdfx8GDsNQ" value="1"/>
+            </ownedAttribute>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_6Yni8L2VEfCp2fAkOKsMqQ" name="Water Distribution System">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_5cFh4MJ6EfCqy_U9NU60Bg" name="WaterInlet" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_9wUXMMJ6EfCqy_U9NU60Bg" name="WaterOutlet" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_qF2JUMLKEfCqy_U9NU60Bg" name="UserDataInput" aggregation="composite"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_9c3XEL2VEfCp2fAkOKsMqQ" name="Operator" visibility="package"/>
+          <packagedElement xmi:type="uml:Class" xmi:id="_ACzekL2WEfCp2fAkOKsMqQ" name="Heat Source"/>
+          <packagedElement xmi:type="uml:Class" xmi:id="_DAewoL2WEfCp2fAkOKsMqQ" name="Water User"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_iw5OQL2WEfCp2fAkOKsMqQ" name=" " visibility="protected" conveyed="_8DMY4L5aEfCdtY7n5Y8QwA"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_dVp4IL2XEfCp2fAkOKsMqQ" name=" " conveyed="_wW-M4L5bEfCdtY7n5Y8QwA"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_k_D5gL2XEfCp2fAkOKsMqQ" name=" " conveyed="_aDxeYL2cEfCp2fAkOKsMqQ"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_q8qgYL2XEfCp2fAkOKsMqQ" name=" " conveyed="_wW-M4L5bEfCdtY7n5Y8QwA"/>
+          <packagedElement xmi:type="uml:Package" xmi:id="_WjLsgL2cEfCp2fAkOKsMqQ" name="1 Exchange Items">
+            <packagedElement xmi:type="uml:Signal" xmi:id="_aDxeYL2cEfCp2fAkOKsMqQ" name="Heat"/>
+            <packagedElement xmi:type="uml:Signal" xmi:id="_bTBfwL2cEfCp2fAkOKsMqQ" name="H2O">
+              <generalization xmi:type="uml:Generalization" xmi:id="_4CcM8ML_EfCwvdfx8GDsNQ" general="_0Ujl8ML_EfCwvdfx8GDsNQ"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Signal" xmi:id="_8DMY4L5aEfCdtY7n5Y8QwA" name="DirtyH2O">
+              <generalization xmi:type="uml:Generalization" xmi:id="_hF52kL5bEfCdtY7n5Y8QwA" general="_bTBfwL2cEfCp2fAkOKsMqQ"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Signal" xmi:id="_wW-M4L5bEfCdtY7n5Y8QwA" name="PureH2O">
+              <generalization xmi:type="uml:Generalization" xmi:id="_0ZHzsL5bEfCdtY7n5Y8QwA" general="_bTBfwL2cEfCp2fAkOKsMqQ"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Signal" xmi:id="_0Ujl8ML_EfCwvdfx8GDsNQ" name="Fluid"/>
+            <packagedElement xmi:type="uml:Signal" xmi:id="_jasa8MMBEfCwvdfx8GDsNQ" name="Residue">
+              <generalization xmi:type="uml:Generalization" xmi:id="_lMtLIMMBEfCwvdfx8GDsNQ" general="_0Ujl8ML_EfCwvdfx8GDsNQ"/>
+            </packagedElement>
+          </packagedElement>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_HT-dUMMAEfCwvdfx8GDsNQ" name="main1" visibility="package" informationSource="_1yWWcML7EfCwvdfx8GDsNQ" informationTarget="_v5RtcML_EfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_CHhKEMMBEfCwvdfx8GDsNQ" name="q1" informationSource="_3MCtQML7EfCwvdfx8GDsNQ" informationTarget="_ueeG4MMAEfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:Class" xmi:id="_EKCWQMWEEfCwhbsoT8a0WA" name="Water Distiller">
+            <ownedComment xmi:type="uml:Comment" xmi:id="_PpzL4MWJEfCwhbsoT8a0WA" annotatedElement="_usgrcMWIEfCwhbsoT8a0WA _qFUd4MWIEfCwhbsoT8a0WA">
+              <body>Operator controls&#xD;
+                or replenishes&#xD;
+                WaterSource</body>
+            </ownedComment>
+            <ownedComment xmi:type="uml:Comment" xmi:id="_Qd47QMWJEfCwhbsoT8a0WA" annotatedElement="_usgrcMWIEfCwhbsoT8a0WA _qFUd4MWIEfCwhbsoT8a0WA">
+              <body>Operator&#xD;
+                operates&#xD;
+                Distiller</body>
+            </ownedComment>
+            <ownedComment xmi:type="uml:Comment" xmi:id="_UbxGEMWJEfCwhbsoT8a0WA" annotatedElement="_vj1VAMWIEfCwhbsoT8a0WA _usgrcMWIEfCwhbsoT8a0WA">
+              <body>Operator controls&#xD;
+                or replenishes&#xD;
+                Heat Source</body>
+            </ownedComment>
+            <generalization xmi:type="uml:Generalization" xmi:id="_OwhMwMWEEfCwhbsoT8a0WA" general="_OQZeQL5dEfCdtY7n5Y8QwA"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_nxL4EMWIEfCwhbsoT8a0WA" name="water Source" type="_xTlREL2VEfCp2fAkOKsMqQ"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_qFUd4MWIEfCwhbsoT8a0WA" name="distiller" type="_3F51AL2VEfCp2fAkOKsMqQ"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_rZNHoMWIEfCwhbsoT8a0WA" name="water Distribution System" type="_6Yni8L2VEfCp2fAkOKsMqQ"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_usgrcMWIEfCwhbsoT8a0WA" name="operator" type="_9c3XEL2VEfCp2fAkOKsMqQ"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_vj1VAMWIEfCwhbsoT8a0WA" name="heat Source" type="_ACzekL2WEfCp2fAkOKsMqQ"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_z0l_kMWIEfCwhbsoT8a0WA" name="water User" type="_DAewoL2WEfCp2fAkOKsMqQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_4ZH6sMWIEfCwhbsoT8a0WA" name="DirtyH2O" informationSource="_nxL4EMWIEfCwhbsoT8a0WA" informationTarget="_qFUd4MWIEfCwhbsoT8a0WA"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_FIB2QMWJEfCwhbsoT8a0WA" name="PureH2O" informationSource="_EKCWQMWEEfCwhbsoT8a0WA _qFUd4MWIEfCwhbsoT8a0WA" informationTarget="_rZNHoMWIEfCwhbsoT8a0WA"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_Id0GUMWJEfCwhbsoT8a0WA" name="Heat" informationSource="_vj1VAMWIEfCwhbsoT8a0WA" informationTarget="_qFUd4MWIEfCwhbsoT8a0WA"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_LC1n0MWJEfCwhbsoT8a0WA" name="PureH2O" visibility="package" informationSource="_EKCWQMWEEfCwhbsoT8a0WA _rZNHoMWIEfCwhbsoT8a0WA" informationTarget="_z0l_kMWIEfCwhbsoT8a0WA"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_NUuVsL2YEfCp2fAkOKsMqQ" name="3 Use Cases">
+          <packagedElement xmi:type="uml:UseCase" xmi:id="_vmCCwL2YEfCp2fAkOKsMqQ" name="Tend Heat Source"/>
+          <packagedElement xmi:type="uml:UseCase" xmi:id="_yOLwwL2YEfCp2fAkOKsMqQ" name="Tend Water Source"/>
+          <packagedElement xmi:type="uml:Association" xmi:id="_3q_-wL2YEfCp2fAkOKsMqQ" memberEnd="_3rCbAL2YEfCp2fAkOKsMqQ _3rDCEL2YEfCp2fAkOKsMqQ">
+            <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_3rBz8L2YEfCp2fAkOKsMqQ" source="org.eclipse.papyrus">
+              <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_3rBz8b2YEfCp2fAkOKsMqQ" key="nature" value="UML_Nature"/>
+            </eAnnotations>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_3rCbAL2YEfCp2fAkOKsMqQ" name="operate distiller" type="_p4AI8L2YEfCp2fAkOKsMqQ" association="_3q_-wL2YEfCp2fAkOKsMqQ"/>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_3rDCEL2YEfCp2fAkOKsMqQ" name="operator" type="_9c3XEL2VEfCp2fAkOKsMqQ" association="_3q_-wL2YEfCp2fAkOKsMqQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Association" xmi:id="_4KYpcL2YEfCp2fAkOKsMqQ" memberEnd="_4KZQgr2YEfCp2fAkOKsMqQ _4KZ3kL2YEfCp2fAkOKsMqQ">
+            <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_4KZQgL2YEfCp2fAkOKsMqQ" source="org.eclipse.papyrus">
+              <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_4KZQgb2YEfCp2fAkOKsMqQ" key="nature" value="UML_Nature"/>
+            </eAnnotations>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_4KZQgr2YEfCp2fAkOKsMqQ" name="tend heat source" type="_vmCCwL2YEfCp2fAkOKsMqQ" association="_4KYpcL2YEfCp2fAkOKsMqQ"/>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_4KZ3kL2YEfCp2fAkOKsMqQ" name="operator" type="_9c3XEL2VEfCp2fAkOKsMqQ" association="_4KYpcL2YEfCp2fAkOKsMqQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Association" xmi:id="_5bOmQL2YEfCp2fAkOKsMqQ" memberEnd="_5bP0Yb2YEfCp2fAkOKsMqQ _5bP0Yr2YEfCp2fAkOKsMqQ">
+            <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_5bPNUL2YEfCp2fAkOKsMqQ" source="org.eclipse.papyrus">
+              <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_5bP0YL2YEfCp2fAkOKsMqQ" key="nature" value="UML_Nature"/>
+            </eAnnotations>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_5bP0Yb2YEfCp2fAkOKsMqQ" name="tend water source" type="_yOLwwL2YEfCp2fAkOKsMqQ" association="_5bOmQL2YEfCp2fAkOKsMqQ"/>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_5bP0Yr2YEfCp2fAkOKsMqQ" name="operator" type="_9c3XEL2VEfCp2fAkOKsMqQ" association="_5bOmQL2YEfCp2fAkOKsMqQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:UseCase" xmi:id="_p4AI8L2YEfCp2fAkOKsMqQ" name="Operate Distiller" classifierBehavior="_jYDYAL5eEfCdtY7n5Y8QwA" subject="_3F51AL2VEfCp2fAkOKsMqQ">
+            <ownedBehavior xmi:type="uml:Activity" xmi:id="_jYDYAL5eEfCdtY7n5Y8QwA" name="Activity1" node="_ZeuF8L5fEfCMmKHZiGxUJg _QPNM8L5gEfCMmKHZiGxUJg _Rb8s4L5gEfCMmKHZiGxUJg _RnWEkL5gEfCMmKHZiGxUJg _R0B1sL5gEfCMmKHZiGxUJg _R2WJ4L5gEfCMmKHZiGxUJg _R4b0kL5gEfCMmKHZiGxUJg _R8ywIL5gEfCMmKHZiGxUJg _F2WbYL5jEfCPI9ul5U3xFQ _GOOI0L5jEfCPI9ul5U3xFQ _GQLQoL5jEfCPI9ul5U3xFQ _MjQ_UL5jEfCPI9ul5U3xFQ _OeYBIL5jEfCPI9ul5U3xFQ _do2nQL5jEfCPI9ul5U3xFQ _1Zi1QL5jEfCPI9ul5U3xFQ _Rut7EL5kEfCPI9ul5U3xFQ _iPCSwL5kEfCPI9ul5U3xFQ _w1rzEL5kEfCPI9ul5U3xFQ _Jae-kL5lEfCPI9ul5U3xFQ _dqNAML5lEfCPI9ul5U3xFQ _7C2VML5lEfCPI9ul5U3xFQ _FAYrEML1EfCwvdfx8GDsNQ" group="_B4Pj4L5fEfCdtY7n5Y8QwA _E1xE8L5fEfCdtY7n5Y8QwA">
+              <edge xmi:type="uml:ControlFlow" xmi:id="_s_FxcL5jEfCPI9ul5U3xFQ" target="_QPNM8L5gEfCMmKHZiGxUJg" source="_ZeuF8L5fEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_0GkxgL5jEfCPI9ul5U3xFQ" target="_Rb8s4L5gEfCMmKHZiGxUJg" source="_QPNM8L5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_5cBzQL5jEfCPI9ul5U3xFQ" target="_1Zi1QL5jEfCPI9ul5U3xFQ" source="_Rb8s4L5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_6XsKQL5jEfCPI9ul5U3xFQ" name="[OK]" target="_RnWEkL5gEfCMmKHZiGxUJg" source="_1Zi1QL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="__oGT8L5jEfCPI9ul5U3xFQ" name="[NOT OK]" target="_OeYBIL5jEfCPI9ul5U3xFQ" source="_1Zi1QL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_QquHcL5kEfCPI9ul5U3xFQ" target="_R0B1sL5gEfCMmKHZiGxUJg" source="_RnWEkL5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_UyYgYL5kEfCPI9ul5U3xFQ" target="_Rut7EL5kEfCPI9ul5U3xFQ" source="_R0B1sL5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_W3qK0L5kEfCPI9ul5U3xFQ" name="[MANUALLY]" target="_R2WJ4L5gEfCMmKHZiGxUJg" source="_Rut7EL5kEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_bTqcEL5kEfCPI9ul5U3xFQ" name="[AUTOMATICALLY]" target="_do2nQL5jEfCPI9ul5U3xFQ" source="_Rut7EL5kEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_kuv2cL5kEfCPI9ul5U3xFQ" target="_iPCSwL5kEfCPI9ul5U3xFQ" source="_R2WJ4L5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_l5fLQL5kEfCPI9ul5U3xFQ" name="[FULL]" target="_R4b0kL5gEfCMmKHZiGxUJg" source="_iPCSwL5kEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_nzINcL5kEfCPI9ul5U3xFQ" name="[NOT FULL]" target="_R2WJ4L5gEfCMmKHZiGxUJg" source="_iPCSwL5kEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_xi7TkL5kEfCPI9ul5U3xFQ" target="_w1rzEL5kEfCPI9ul5U3xFQ" source="_do2nQL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_yTNhAL5kEfCPI9ul5U3xFQ" name="[FULL]" target="_R4b0kL5gEfCMmKHZiGxUJg" source="_w1rzEL5kEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_5s5rYL5kEfCPI9ul5U3xFQ" name="[NOT FULL]" target="_do2nQL5jEfCPI9ul5U3xFQ" source="_w1rzEL5kEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_IeVfYL5lEfCPI9ul5U3xFQ" target="_F2WbYL5jEfCPI9ul5U3xFQ" source="_R8ywIL5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_MGEbEL5lEfCPI9ul5U3xFQ" target="_Jae-kL5lEfCPI9ul5U3xFQ" source="_F2WbYL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_OVguIL5lEfCPI9ul5U3xFQ" name="[OK]" target="_GOOI0L5jEfCPI9ul5U3xFQ" source="_Jae-kL5lEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_TIkNcL5lEfCPI9ul5U3xFQ" name="[NOT OK]" target="_R4b0kL5gEfCMmKHZiGxUJg" source="_Jae-kL5lEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_YC_gEL5lEfCPI9ul5U3xFQ" target="_GQLQoL5jEfCPI9ul5U3xFQ" source="_GOOI0L5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_gC588L5lEfCPI9ul5U3xFQ" target="_dqNAML5lEfCPI9ul5U3xFQ" source="_GQLQoL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_gpSAcL5lEfCPI9ul5U3xFQ" name="[CONTINUE]" target="_GQLQoL5jEfCPI9ul5U3xFQ" source="_dqNAML5lEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_jboMQL5lEfCPI9ul5U3xFQ" name="[DONE]" target="_MjQ_UL5jEfCPI9ul5U3xFQ" source="_dqNAML5lEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_qEG8IL5lEfCPI9ul5U3xFQ" target="_OeYBIL5jEfCPI9ul5U3xFQ" source="_MjQ_UL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_8p0TAL5lEfCPI9ul5U3xFQ" target="_7C2VML5lEfCPI9ul5U3xFQ" source="_OeYBIL5jEfCPI9ul5U3xFQ"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_Q6SRQML1EfCwvdfx8GDsNQ" target="_FAYrEML1EfCwvdfx8GDsNQ" source="_R4b0kL5gEfCMmKHZiGxUJg"/>
+              <edge xmi:type="uml:ControlFlow" xmi:id="_RaWRYML1EfCwvdfx8GDsNQ" target="_R8ywIL5gEfCMmKHZiGxUJg" source="_FAYrEML1EfCwvdfx8GDsNQ"/>
+              <group xmi:type="uml:ActivityPartition" xmi:id="_B4Pj4L5fEfCdtY7n5Y8QwA" name="Operator" node="_ZeuF8L5fEfCMmKHZiGxUJg _Rut7EL5kEfCPI9ul5U3xFQ _iPCSwL5kEfCPI9ul5U3xFQ _Jae-kL5lEfCPI9ul5U3xFQ" represents="_9c3XEL2VEfCp2fAkOKsMqQ"/>
+              <group xmi:type="uml:ActivityPartition" xmi:id="_E1xE8L5fEfCdtY7n5Y8QwA" name="Distiller" node="_1Zi1QL5jEfCPI9ul5U3xFQ _w1rzEL5kEfCPI9ul5U3xFQ _dqNAML5lEfCPI9ul5U3xFQ _7C2VML5lEfCPI9ul5U3xFQ _FAYrEML1EfCwvdfx8GDsNQ" represents="_3F51AL2VEfCp2fAkOKsMqQ"/>
+              <node xmi:type="uml:InitialNode" xmi:id="_ZeuF8L5fEfCMmKHZiGxUJg" name=" " outgoing="_s_FxcL5jEfCPI9ul5U3xFQ" inPartition="_B4Pj4L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_QPNM8L5gEfCMmKHZiGxUJg" name="Power on distiller" incoming="_s_FxcL5jEfCPI9ul5U3xFQ" outgoing="_0GkxgL5jEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_Rb8s4L5gEfCMmKHZiGxUJg" name="Perform system diagnostic" incoming="_0GkxgL5jEfCPI9ul5U3xFQ" outgoing="_5cBzQL5jEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_RnWEkL5gEfCMmKHZiGxUJg" name="Display system status" incoming="_6XsKQL5jEfCPI9ul5U3xFQ" outgoing="_QquHcL5kEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_R0B1sL5gEfCMmKHZiGxUJg" name="Initiate water filling process" incoming="_QquHcL5kEfCPI9ul5U3xFQ" outgoing="_UyYgYL5kEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_R2WJ4L5gEfCMmKHZiGxUJg" name="Load water manually" incoming="_W3qK0L5kEfCPI9ul5U3xFQ _nzINcL5kEfCPI9ul5U3xFQ" outgoing="_kuv2cL5kEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_R4b0kL5gEfCMmKHZiGxUJg" name="Start distillation cycle" incoming="_l5fLQL5kEfCPI9ul5U3xFQ _yTNhAL5kEfCPI9ul5U3xFQ _TIkNcL5lEfCPI9ul5U3xFQ" outgoing="_Q6SRQML1EfCwvdfx8GDsNQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_R8ywIL5gEfCMmKHZiGxUJg" name="Display operation information" incoming="_RaWRYML1EfCwvdfx8GDsNQ" outgoing="_IeVfYL5lEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_F2WbYL5jEfCPI9ul5U3xFQ" name="Review distillation results" incoming="_IeVfYL5lEfCPI9ul5U3xFQ" outgoing="_MGEbEL5lEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_GOOI0L5jEfCPI9ul5U3xFQ" name="Begin residue disposal procedure" incoming="_OVguIL5lEfCPI9ul5U3xFQ" outgoing="_YC_gEL5lEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_GQLQoL5jEfCPI9ul5U3xFQ" name="Residue disposal" incoming="_YC_gEL5lEfCPI9ul5U3xFQ _gpSAcL5lEfCPI9ul5U3xFQ" outgoing="_gC588L5lEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_MjQ_UL5jEfCPI9ul5U3xFQ" name="Shutdown distiller" incoming="_jboMQL5lEfCPI9ul5U3xFQ" outgoing="_qEG8IL5lEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_OeYBIL5jEfCPI9ul5U3xFQ" name="Stop distiller" incoming="__oGT8L5jEfCPI9ul5U3xFQ _qEG8IL5lEfCPI9ul5U3xFQ" outgoing="_8p0TAL5lEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:OpaqueAction" xmi:id="_do2nQL5jEfCPI9ul5U3xFQ" name="Fill water tank automatically" incoming="_bTqcEL5kEfCPI9ul5U3xFQ _5s5rYL5kEfCPI9ul5U3xFQ" outgoing="_xi7TkL5kEfCPI9ul5U3xFQ"/>
+              <node xmi:type="uml:DecisionNode" xmi:id="_1Zi1QL5jEfCPI9ul5U3xFQ" name=" " incoming="_5cBzQL5jEfCPI9ul5U3xFQ" outgoing="_6XsKQL5jEfCPI9ul5U3xFQ __oGT8L5jEfCPI9ul5U3xFQ" inPartition="_E1xE8L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:DecisionNode" xmi:id="_Rut7EL5kEfCPI9ul5U3xFQ" name=" " incoming="_UyYgYL5kEfCPI9ul5U3xFQ" outgoing="_W3qK0L5kEfCPI9ul5U3xFQ _bTqcEL5kEfCPI9ul5U3xFQ" inPartition="_B4Pj4L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:DecisionNode" xmi:id="_iPCSwL5kEfCPI9ul5U3xFQ" name=" " incoming="_kuv2cL5kEfCPI9ul5U3xFQ" outgoing="_l5fLQL5kEfCPI9ul5U3xFQ _nzINcL5kEfCPI9ul5U3xFQ" inPartition="_B4Pj4L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:DecisionNode" xmi:id="_w1rzEL5kEfCPI9ul5U3xFQ" name=" " incoming="_xi7TkL5kEfCPI9ul5U3xFQ" outgoing="_yTNhAL5kEfCPI9ul5U3xFQ _5s5rYL5kEfCPI9ul5U3xFQ" inPartition="_E1xE8L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:DecisionNode" xmi:id="_Jae-kL5lEfCPI9ul5U3xFQ" name=" " incoming="_MGEbEL5lEfCPI9ul5U3xFQ" outgoing="_OVguIL5lEfCPI9ul5U3xFQ _TIkNcL5lEfCPI9ul5U3xFQ" inPartition="_B4Pj4L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:DecisionNode" xmi:id="_dqNAML5lEfCPI9ul5U3xFQ" name=" " incoming="_gC588L5lEfCPI9ul5U3xFQ" outgoing="_gpSAcL5lEfCPI9ul5U3xFQ _jboMQL5lEfCPI9ul5U3xFQ" inPartition="_E1xE8L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:ActivityFinalNode" xmi:id="_7C2VML5lEfCPI9ul5U3xFQ" name=" " incoming="_8p0TAL5lEfCPI9ul5U3xFQ" inPartition="_E1xE8L5fEfCdtY7n5Y8QwA"/>
+              <node xmi:type="uml:CallBehaviorAction" xmi:id="_FAYrEML1EfCwvdfx8GDsNQ" name="Distill Water" incoming="_Q6SRQML1EfCwvdfx8GDsNQ" outgoing="_RaWRYML1EfCwvdfx8GDsNQ" inPartition="_E1xE8L5fEfCdtY7n5Y8QwA" behavior="__YoYYML0EfCwvdfx8GDsNQ"/>
+            </ownedBehavior>
+          </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_hIrPEL2dEfCp2fAkOKsMqQ" name="4 Measures of Effectiveness">
+          <packagedElement xmi:type="uml:Class" xmi:id="_OQZeQL5dEfCdtY7n5Y8QwA" name="MOEs Holder">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_fIZWIL5dEfCdtY7n5Y8QwA" name="Cost Per Unit of Clean Water" type="_SLxkIL5cEfCdtY7n5Y8QwA"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_xBT4cL5dEfCdtY7n5Y8QwA" name="Cost per Distiller" type="_SLxkIL5cEfCdtY7n5Y8QwA">
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_ZWxSYMWHEfCwhbsoT8a0WA"/>
+            </ownedAttribute>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_0KiTML5dEfCdtY7n5Y8QwA" name="Water Quality" type="_hb5fQL5cEfCdtY7n5Y8QwA"/>
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_5HFswL5dEfCdtY7n5Y8QwA" name="Usability by Local Operators" type="_pEAgIL5cEfCdtY7n5Y8QwA"/>
+          </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_j9fgEL2dEfCp2fAkOKsMqQ" name="5 Types" visibility="package">
+          <packagedElement xmi:type="uml:Stereotype" xmi:id="_KNWVAL5cEfCdtY7n5Y8QwA" name="«moe»">
+            <nestedClassifier xmi:type="uml:DataType" xmi:id="_SLxkIL5cEfCdtY7n5Y8QwA" name="Currency[Euro]"/>
+            <nestedClassifier xmi:type="uml:DataType" xmi:id="_hb5fQL5cEfCdtY7n5Y8QwA" name="NTU"/>
+            <nestedClassifier xmi:type="uml:DataType" xmi:id="_l-A_kL5cEfCdtY7n5Y8QwA" name="pH"/>
+            <nestedClassifier xmi:type="uml:DataType" xmi:id="_pEAgIL5cEfCdtY7n5Y8QwA" name="OperatorErrorRate[%]"/>
+          </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_GvxcsMMDEfCwvdfx8GDsNQ" name="Satisfy6" client="_Trsy0Ly8EfCL7qcm6fYelw" supplier="_3F51AL2VEfCp2fAkOKsMqQ"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="_trHJ4Ly2EfCK2KvOHPpSsw" name="2 White Box">
+        <packagedElement xmi:type="uml:Package" xmi:id="_dOuJQMLzEfCwvdfx8GDsNQ" name="1 Functional Decomposition">
+          <packagedElement xmi:type="uml:Activity" xmi:id="__YoYYML0EfCwvdfx8GDsNQ" name="DistillWater_Decomposition" node="_k4iIYML1EfCwvdfx8GDsNQ _s67RgML1EfCwvdfx8GDsNQ _vMGC4ML1EfCwvdfx8GDsNQ _w1lJMML1EfCwvdfx8GDsNQ _GtdbcML2EfCwvdfx8GDsNQ _c4FDgML2EfCwvdfx8GDsNQ _GrNjQML3EfCwvdfx8GDsNQ _I0ot4ML3EfCwvdfx8GDsNQ _n9L6QML3EfCwvdfx8GDsNQ _sH4ZEML3EfCwvdfx8GDsNQ" group="_e_79UML1EfCwvdfx8GDsNQ">
+            <edge xmi:type="uml:ControlFlow" xmi:id="_358j0ML1EfCwvdfx8GDsNQ" target="_s67RgML1EfCwvdfx8GDsNQ" source="_k4iIYML1EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_6TXSQML1EfCwvdfx8GDsNQ" target="_vMGC4ML1EfCwvdfx8GDsNQ" source="_s67RgML1EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_62PV0ML1EfCwvdfx8GDsNQ" target="_w1lJMML1EfCwvdfx8GDsNQ" source="_vMGC4ML1EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_KWtaEML2EfCwvdfx8GDsNQ" target="_GtdbcML2EfCwvdfx8GDsNQ" source="_w1lJMML1EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_4c974ML2EfCwvdfx8GDsNQ" target="_MR4GQML2EfCwvdfx8GDsNQ" source="_c4FDgML2EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_PUz2UML3EfCwvdfx8GDsNQ" target="_GrNjQML3EfCwvdfx8GDsNQ" source="_I0ot4ML3EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_RWOUcML3EfCwvdfx8GDsNQ" target="_Pu3xkML2EfCwvdfx8GDsNQ" source="_GrNjQML3EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_S37XwML3EfCwvdfx8GDsNQ" target="_D1BZQML3EfCwvdfx8GDsNQ" source="_GrNjQML3EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_V_1j4ML3EfCwvdfx8GDsNQ" name="hot dirty H2O" target="_-sKCAML2EfCwvdfx8GDsNQ" source="_RIXUEML2EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_lzUDsML3EfCwvdfx8GDsNQ" target="_hJIzkML3EfCwvdfx8GDsNQ" source="_dLTFAML3EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_z6idEML3EfCwvdfx8GDsNQ" target="_n9L6QML3EfCwvdfx8GDsNQ" source="_e4rM0ML3EfCwvdfx8GDsNQ"/>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_0c144ML3EfCwvdfx8GDsNQ" target="_sH4ZEML3EfCwvdfx8GDsNQ" source="_eJvqQML3EfCwvdfx8GDsNQ"/>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_e_79UML1EfCwvdfx8GDsNQ" name="Distiller" node="_k4iIYML1EfCwvdfx8GDsNQ _GrNjQML3EfCwvdfx8GDsNQ"/>
+            <node xmi:type="uml:InitialNode" xmi:id="_k4iIYML1EfCwvdfx8GDsNQ" name=" " outgoing="_358j0ML1EfCwvdfx8GDsNQ" inPartition="_e_79UML1EfCwvdfx8GDsNQ"/>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_s67RgML1EfCwvdfx8GDsNQ" name="Heat Water" incoming="_358j0ML1EfCwvdfx8GDsNQ" outgoing="_6TXSQML1EfCwvdfx8GDsNQ">
+              <inputValue xmi:type="uml:InputPin" xmi:id="_MR4GQML2EfCwvdfx8GDsNQ" name=" " incoming="_4c974ML2EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_MR4tUML2EfCwvdfx8GDsNQ" value="1"/>
+              </inputValue>
+              <inputValue xmi:type="uml:InputPin" xmi:id="_Pu3xkML2EfCwvdfx8GDsNQ" name=" " incoming="_RWOUcML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_Pu4YoML2EfCwvdfx8GDsNQ" value="1"/>
+              </inputValue>
+              <outputValue xmi:type="uml:OutputPin" xmi:id="_RIXUEML2EfCwvdfx8GDsNQ" name=" " outgoing="_V_1j4ML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_RIYiMML2EfCwvdfx8GDsNQ" value="1"/>
+              </outputValue>
+            </node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_vMGC4ML1EfCwvdfx8GDsNQ" name="Boil Water" incoming="_6TXSQML1EfCwvdfx8GDsNQ" outgoing="_62PV0ML1EfCwvdfx8GDsNQ">
+              <inputValue xmi:type="uml:InputPin" xmi:id="_-sKCAML2EfCwvdfx8GDsNQ" name=" " incoming="_V_1j4ML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_-sKpEML2EfCwvdfx8GDsNQ" value="1"/>
+              </inputValue>
+              <inputValue xmi:type="uml:InputPin" xmi:id="_D1BZQML3EfCwvdfx8GDsNQ" name=" " incoming="_S37XwML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_D1CAUML3EfCwvdfx8GDsNQ" value="1"/>
+              </inputValue>
+              <outputValue xmi:type="uml:OutputPin" xmi:id="_dLTFAML3EfCwvdfx8GDsNQ" name=" " outgoing="_lzUDsML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_dLTsEML3EfCwvdfx8GDsNQ" value="1"/>
+              </outputValue>
+            </node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_w1lJMML1EfCwvdfx8GDsNQ" name="Condense Steam" incoming="_62PV0ML1EfCwvdfx8GDsNQ" outgoing="_KWtaEML2EfCwvdfx8GDsNQ">
+              <inputValue xmi:type="uml:InputPin" xmi:id="_hJIzkML3EfCwvdfx8GDsNQ" name=" " incoming="_lzUDsML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_hJKBsML3EfCwvdfx8GDsNQ" value="1"/>
+              </inputValue>
+              <outputValue xmi:type="uml:OutputPin" xmi:id="_eJvqQML3EfCwvdfx8GDsNQ" name=" " outgoing="_0c144ML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_eJwRUML3EfCwvdfx8GDsNQ" value="1"/>
+              </outputValue>
+              <outputValue xmi:type="uml:OutputPin" xmi:id="_e4rM0ML3EfCwvdfx8GDsNQ" name=" " outgoing="_z6idEML3EfCwvdfx8GDsNQ">
+                <upperBound xmi:type="uml:LiteralInteger" xmi:id="_e4rz4ML3EfCwvdfx8GDsNQ" value="1"/>
+              </outputValue>
+            </node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_GtdbcML2EfCwvdfx8GDsNQ" name=" " incoming="_KWtaEML2EfCwvdfx8GDsNQ"/>
+            <node xmi:type="uml:ActivityParameterNode" xmi:id="_c4FDgML2EfCwvdfx8GDsNQ" name="cold" outgoing="_4c974ML2EfCwvdfx8GDsNQ" type="_8DMY4L5aEfCdtY7n5Y8QwA">
+              <upperBound xmi:type="uml:LiteralInteger" xmi:id="_c4FqkML2EfCwvdfx8GDsNQ" value="1"/>
+            </node>
+            <node xmi:type="uml:JoinNode" xmi:id="_GrNjQML3EfCwvdfx8GDsNQ" name=" " incoming="_PUz2UML3EfCwvdfx8GDsNQ" outgoing="_RWOUcML3EfCwvdfx8GDsNQ _S37XwML3EfCwvdfx8GDsNQ" inPartition="_e_79UML1EfCwvdfx8GDsNQ"/>
+            <node xmi:type="uml:ActivityParameterNode" xmi:id="_I0ot4ML3EfCwvdfx8GDsNQ" name="external" outgoing="_PUz2UML3EfCwvdfx8GDsNQ" type="_aDxeYL2cEfCp2fAkOKsMqQ">
+              <upperBound xmi:type="uml:LiteralInteger" xmi:id="_I0pU8ML3EfCwvdfx8GDsNQ" value="1"/>
+            </node>
+            <node xmi:type="uml:ActivityParameterNode" xmi:id="_n9L6QML3EfCwvdfx8GDsNQ" name="waste" incoming="_z6idEML3EfCwvdfx8GDsNQ" type="_aDxeYL2cEfCp2fAkOKsMqQ" ordering="LIFO">
+              <upperBound xmi:type="uml:LiteralInteger" xmi:id="_n9L6QcL3EfCwvdfx8GDsNQ" value="1"/>
+            </node>
+            <node xmi:type="uml:ActivityParameterNode" xmi:id="_sH4ZEML3EfCwvdfx8GDsNQ" name="pure" incoming="_0c144ML3EfCwvdfx8GDsNQ" type="_wW-M4L5bEfCdtY7n5Y8QwA">
+              <upperBound xmi:type="uml:LiteralInteger" xmi:id="_sH5AIML3EfCwvdfx8GDsNQ" value="1"/>
+            </node>
+          </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_viQ_0ML4EfCwvdfx8GDsNQ" name="2 Conceptual Interfaces">
+          <packagedElement xmi:type="uml:Class" xmi:id="_S1CfAML7EfCwvdfx8GDsNQ" name="Dirty H2O">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_RvdU0MfOEfCFGvNhOg1T1g" name="dirty" visibility="public" type="_8DMY4L5aEfCdtY7n5Y8QwA"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_qDeUgML7EfCwvdfx8GDsNQ" name="Purified H2O">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_z7m1EMfOEfCFGvNhOg1T1g" name="purified" visibility="public" type="_wW-M4L5bEfCdtY7n5Y8QwA"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_wBOFUML7EfCwvdfx8GDsNQ" name="Residue">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_6_cEMMfOEfCFGvNhOg1T1g" name="sludge" visibility="public" type="_jasa8MMBEfCwvdfx8GDsNQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_yWD1wML7EfCwvdfx8GDsNQ" name="Heat">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_ByK8QMfPEfCFGvNhOg1T1g" name="heat" visibility="public" type="_aDxeYL2cEfCp2fAkOKsMqQ"/>
+          </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_k1eTsML9EfCwvdfx8GDsNQ" name="3 Conceptual Subsystems">
+          <packagedElement xmi:type="uml:Class" xmi:id="_OW70oML-EfCwvdfx8GDsNQ" name="condenser">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_v5RtcML_EfCwvdfx8GDsNQ" name="c" visibility="private" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_TUMt8MMAEfCwvdfx8GDsNQ" name="h" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_TpKRUMMAEfCwvdfx8GDsNQ" name="c" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_UExPQMMAEfCwvdfx8GDsNQ" name="h" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_Ohqd8ML-EfCwvdfx8GDsNQ" name="evaporator">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_hYRssMMAEfCwvdfx8GDsNQ" name="middle" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_tHyn0MMAEfCwvdfx8GDsNQ" name="top" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_uLUhYMMAEfCwvdfx8GDsNQ" name="bottom" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_ueeG4MMAEfCwvdfx8GDsNQ" name="bottom" type="_yWD1wML7EfCwvdfx8GDsNQ" aggregation="composite"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Class" xmi:id="_Or5_EML-EfCwvdfx8GDsNQ" name="Valve">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_HXAGsMMBEfCwvdfx8GDsNQ" name="in" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_IE-nAMMBEfCwvdfx8GDsNQ" name="out" type="_0Ujl8ML_EfCwvdfx8GDsNQ" aggregation="composite"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Association" xmi:id="_U5xPgML-EfCwvdfx8GDsNQ" memberEnd="_U50S0ML-EfCwvdfx8GDsNQ _U50S08L-EfCwvdfx8GDsNQ">
+            <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_U5zEsML-EfCwvdfx8GDsNQ" source="org.eclipse.papyrus">
+              <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_U5zEscL-EfCwvdfx8GDsNQ" key="nature" value="UML_Nature"/>
+            </eAnnotations>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_U50S08L-EfCwvdfx8GDsNQ" name="distiller" type="_3F51AL2VEfCp2fAkOKsMqQ" association="_U5xPgML-EfCwvdfx8GDsNQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Association" xmi:id="_hBczAML-EfCwvdfx8GDsNQ" memberEnd="_hBdaEsL-EfCwvdfx8GDsNQ _hBeBIsL-EfCwvdfx8GDsNQ">
+            <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_hBdaEML-EfCwvdfx8GDsNQ" source="org.eclipse.papyrus">
+              <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_hBdaEcL-EfCwvdfx8GDsNQ" key="nature" value="UML_Nature"/>
+            </eAnnotations>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_hBeBIsL-EfCwvdfx8GDsNQ" name="distiller" type="_3F51AL2VEfCp2fAkOKsMqQ" association="_hBczAML-EfCwvdfx8GDsNQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Association" xmi:id="_mAuJYML-EfCwvdfx8GDsNQ" memberEnd="_mAuJY8L-EfCwvdfx8GDsNQ _mAuwcsL-EfCwvdfx8GDsNQ">
+            <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_mAuJYcL-EfCwvdfx8GDsNQ" source="org.eclipse.papyrus">
+              <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_mAuJYsL-EfCwvdfx8GDsNQ" key="nature" value="UML_Nature"/>
+            </eAnnotations>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_mAuwcsL-EfCwvdfx8GDsNQ" name="distiller" type="_3F51AL2VEfCp2fAkOKsMqQ" association="_mAuJYML-EfCwvdfx8GDsNQ"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_cWdYoMMAEfCwvdfx8GDsNQ" name="main4" informationSource="_TUMt8MMAEfCwvdfx8GDsNQ" informationTarget="_51uFQML7EfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_ozUh8MMAEfCwvdfx8GDsNQ" name="main2" informationSource="_TpKRUMMAEfCwvdfx8GDsNQ" informationTarget="_hYRssMMAEfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_4pnsQMMAEfCwvdfx8GDsNQ" name="main3" informationSource="_tHyn0MMAEfCwvdfx8GDsNQ" informationTarget="_UExPQMMAEfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_WImSwMMBEfCwvdfx8GDsNQ" name="sludge1" informationSource="_uLUhYMMAEfCwvdfx8GDsNQ" informationTarget="_HXAGsMMBEfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:InformationFlow" xmi:id="_at8tQMMBEfCwvdfx8GDsNQ" name="sludge2" informationSource="_IE-nAMMBEfCwvdfx8GDsNQ" informationTarget="_35vgwML7EfCwvdfx8GDsNQ"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_yNpHAMRjEfCfiZ5kjMll5w" name="Refine14" client="_Or5_EML-EfCwvdfx8GDsNQ" supplier="_z8UscLy6EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_zhnQUMRjEfCfiZ5kjMll5w" name="Refine13" client="_Ohqd8ML-EfCwvdfx8GDsNQ" supplier="_ULvaQLy7EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_VyiyAMSoEfCyua9XxYPlSQ" name="Trace14" client="_v5RtcML_EfCwvdfx8GDsNQ" supplier="_z8UscLy6EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_Y4xjIMSoEfCyua9XxYPlSQ" name="Trace15" client="_TpKRUMMAEfCwvdfx8GDsNQ" supplier="_z8UscLy6EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_eJsqMMSoEfCyua9XxYPlSQ" name="Trace16" client="_uLUhYMMAEfCwvdfx8GDsNQ" supplier="_ULvaQLy7EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_fLmMEMSoEfCyua9XxYPlSQ" name="Trace17" client="_tHyn0MMAEfCwvdfx8GDsNQ" supplier="_z8UscLy6EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_gu-qYMSoEfCyua9XxYPlSQ" name="Trace18" client="_ueeG4MMAEfCwvdfx8GDsNQ" supplier="_GKwWULy8EfCL7qcm6fYelw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_hww3gMSoEfCyua9XxYPlSQ" name="Trace19" client="_hYRssMMAEfCwvdfx8GDsNQ" supplier="_OAcgMLy8EfCL7qcm6fYelw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_h9hhIMSoEfCyua9XxYPlSQ" name="Trace20" client="_OW70oML-EfCwvdfx8GDsNQ" supplier="_OAcgMLy8EfCL7qcm6fYelw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_iTJy4MSoEfCyua9XxYPlSQ" name="Trace21" client="_Or5_EML-EfCwvdfx8GDsNQ" supplier="_OAcgMLy8EfCL7qcm6fYelw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_om1-gMSoEfCyua9XxYPlSQ" name="Trace22" client="_IE-nAMMBEfCwvdfx8GDsNQ" supplier="_z8UscLy6EfCK2KvOHPpSsw"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_pzEhEMSoEfCyua9XxYPlSQ" name="Trace23" client="_HXAGsMMBEfCwvdfx8GDsNQ" supplier="_ULvaQLy7EfCK2KvOHPpSsw"/>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_q9fE8MJnEfCqy_U9NU60Bg" name="2 Solution Domain">
+      <packagedElement xmi:type="uml:Package" xmi:id="_ujI9AMJnEfCqy_U9NU60Bg" name="1 Subsystem Requirements" visibility="protected">
+        <packagedElement xmi:type="uml:Class" xmi:id="_RfekEMJoEfCqy_U9NU60Bg" name="SRS For Water Distiller">
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_iEt4AMJoEfCqy_U9NU60Bg" name="Water from External Source"/>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_3KwBIMJpEfCqy_U9NU60Bg" name="Cost per Unit"/>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_AsjukMJqEfCqy_U9NU60Bg" name="Water Unit Cost"/>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_RkD3MMJqEfCqy_U9NU60Bg" name="Operating"/>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_QVPJgMRgEfC9JdigXrQnZA" name="Heat Based Distilling">
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_2pbSMMJoEfCqy_U9NU60Bg" name="Redirect Head Source"/>
+            <nestedClassifier xmi:type="uml:Class" xmi:id="_T-p1cMLaEfCqy_U9NU60Bg" name="Heat Generation"/>
+          </nestedClassifier>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_2p6TkMLaEfCqy_U9NU60Bg" name="Trace2" client="_iEt4AMJoEfCqy_U9NU60Bg" supplier="_Pk7TMMJ5EfCqy_U9NU60Bg"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_5jyDsMLaEfCqy_U9NU60Bg" name="Trace3" client="_2pbSMMJoEfCqy_U9NU60Bg" supplier="_1SzYUMJ6EfCqy_U9NU60Bg"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_884GcMLaEfCqy_U9NU60Bg" name="Trace4" client="_RkD3MMJqEfCqy_U9NU60Bg" supplier="_EYnnoMLNEfCqy_U9NU60Bg"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_9yUgsMLaEfCqy_U9NU60Bg" name="Trace5" client="_T-p1cMLaEfCqy_U9NU60Bg" supplier="_1SzYUMJ6EfCqy_U9NU60Bg"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_-91RkMLaEfCqy_U9NU60Bg" name="Trace6" client="_T-p1cMLaEfCqy_U9NU60Bg" supplier="_nS4AgMLMEfCqy_U9NU60Bg"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="__U2qcMLaEfCqy_U9NU60Bg" name="Trace7" client="_T-p1cMLaEfCqy_U9NU60Bg" supplier="_yTP9sMLMEfCqy_U9NU60Bg"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_ujScgMRgEfC9JdigXrQnZA" name="Trace9" client="_3KwBIMJpEfCqy_U9NU60Bg" supplier="_CyhrsLy7EfCK2KvOHPpSsw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_-FLdEMRgEfC9JdigXrQnZA" name="Trace9" client="_QVPJgMRgEfC9JdigXrQnZA" supplier="_Trsy0Ly8EfCL7qcm6fYelw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_OM5coMRjEfCfiZ5kjMll5w" name="Trace10" client="_RfekEMJoEfCqy_U9NU60Bg" supplier="_z8UscLy6EfCK2KvOHPpSsw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_OjMcwMRjEfCfiZ5kjMll5w" name="Trace11" client="_iEt4AMJoEfCqy_U9NU60Bg" supplier="_ULvaQLy7EfCK2KvOHPpSsw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_PKRD0MRjEfCfiZ5kjMll5w" name="Trace12" client="_QVPJgMRgEfC9JdigXrQnZA" supplier="_6WeP8Ly7EfCL7qcm6fYelw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_Pl1lgMRjEfCfiZ5kjMll5w" name="Trace13" client="_QVPJgMRgEfC9JdigXrQnZA" supplier="_GKwWULy8EfCL7qcm6fYelw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_QFU94MRjEfCfiZ5kjMll5w" name="Trace14" client="_AsjukMJqEfCqy_U9NU60Bg" supplier="_OAcgMLy8EfCL7qcm6fYelw"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_QnnLkMRjEfCfiZ5kjMll5w" name="Trace15" client="_3KwBIMJpEfCqy_U9NU60Bg" supplier="_OAcgMLy8EfCL7qcm6fYelw"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="__sU8cMJwEfCqy_U9NU60Bg" name="2 System Structure">
+        <packagedElement xmi:type="uml:Package" xmi:id="_B226UMJxEfCqy_U9NU60Bg" name="1 Logical Interfaces"/>
+        <packagedElement xmi:type="uml:Package" xmi:id="_FUzA0MJxEfCqy_U9NU60Bg" name="2 Exchange Items">
+          <packagedElement xmi:type="uml:Signal" xmi:id="_5ipuMMLNEfCqy_U9NU60Bg" name="DistillerControl"/>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_NMwhUMLOEfCqy_U9NU60Bg" name="Start">
+            <generalization xmi:type="uml:Generalization" xmi:id="_VWzKkMLOEfCqy_U9NU60Bg" general="_5ipuMMLNEfCqy_U9NU60Bg"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_Psmn4MLOEfCqy_U9NU60Bg" name="Stop">
+            <generalization xmi:type="uml:Generalization" xmi:id="_SYoJQMLOEfCqy_U9NU60Bg" general="_5ipuMMLNEfCqy_U9NU60Bg"/>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_jIn7sMLOEfCqy_U9NU60Bg" name="Heat">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_eL2qQMLPEfCqy_U9NU60Bg" name="Temperature" visibility="package">
+              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+              <defaultValue xmi:type="uml:LiteralInteger" xmi:id="_qi_JkMLQEfCqy_U9NU60Bg" name="Temperature" value="100"/>
+            </ownedAttribute>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_BriZgMLREfCqy_U9NU60Bg" name="Energy">
+            <ownedAttribute xmi:type="uml:Property" xmi:id="_BriZgcLREfCqy_U9NU60Bg" name="Electricity" visibility="protected">
+              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+              <defaultValue xmi:type="uml:Expression" xmi:id="_VgZrIMLREfCqy_U9NU60Bg" name="Electricity" symbol="30kWh"/>
+            </ownedAttribute>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_QHroYMPhEfCaCpqO2ByMnQ" name="Dirty Water"/>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_SGjv4MPhEfCaCpqO2ByMnQ" name="Pure Water"/>
+          <packagedElement xmi:type="uml:Signal" xmi:id="_rAO_MMPhEfCaCpqO2ByMnQ" name="Residue"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_HB6p8MJxEfCqy_U9NU60Bg" name="3 Logical Components"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="_gWN4YMJ0EfCqy_U9NU60Bg" name="Water Distiller">
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_Pk7TMMJ5EfCqy_U9NU60Bg" name="WaterInlet" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_pzGa0MJ6EfCqy_U9NU60Bg" name="WaterOutlet" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_BdJ1UMJ7EfCqy_U9NU60Bg" name="EnergyInlet" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_FSOpcMJ7EfCqy_U9NU60Bg" name="HeatingInlet" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_sk6z0MLKEfCqy_U9NU60Bg" name="UserDataInput" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_WBj_IMPcEfCaCpqO2ByMnQ" name="ResidueOutlet" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_GWzZosPgEfCaCpqO2ByMnQ" name="water distribution system" type="_6Yni8L2VEfCp2fAkOKsMqQ" aggregation="composite" association="_GWyykMPgEfCaCpqO2ByMnQ">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_GW0AsMPgEfCaCpqO2ByMnQ"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_GW0AscPgEfCaCpqO2ByMnQ" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_Hw0gksPgEfCaCpqO2ByMnQ" name="heating system" type="_rM_bYMJ5EfCqy_U9NU60Bg" aggregation="composite" association="_Hwz5gMPgEfCaCpqO2ByMnQ">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Hw0gk8PgEfCaCpqO2ByMnQ"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Hw1HoMPgEfCaCpqO2ByMnQ" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_lFHPIsPiEfCaCpqO2ByMnQ" name="distiller" type="_bL36MMMTEfCaCpqO2ByMnQ" aggregation="composite" association="_lFGoEMPiEfCaCpqO2ByMnQ">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_lFHPI8PiEfCaCpqO2ByMnQ"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_lFH2MMPiEfCaCpqO2ByMnQ" value="1"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_rM_bYMJ5EfCqy_U9NU60Bg" name="Heating System">
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_x5hvYMJ6EfCqy_U9NU60Bg" name="EnergyInlet" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_1SzYUMJ6EfCqy_U9NU60Bg" name="HeatingOutlet" aggregation="composite"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_Q3hVIMLJEfCqy_U9NU60Bg" name="WaterInlet">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_6CpHwMLLEfCqy_U9NU60Bg" name="Dirty Water"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_SnmysMLJEfCqy_U9NU60Bg" name="WaterOutlet">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_XhfycMLMEfCqy_U9NU60Bg" name="Pure Water" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_LO64cMLKEfCqy_U9NU60Bg" name="EnergyInlet">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_nS4AgMLMEfCqy_U9NU60Bg" name="Energy" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_N4YOAMLKEfCqy_U9NU60Bg" name="HeatingInlet">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_yTP9sMLMEfCqy_U9NU60Bg" name="Heat" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_uRMvcMLKEfCqy_U9NU60Bg" name="UserDataInput">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_EYnnoMLNEfCqy_U9NU60Bg" name="DistillerControl" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_bL36MMMTEfCaCpqO2ByMnQ" name="Distiller" visibility="private">
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_2mshcMPgEfCaCpqO2ByMnQ" name="Water Inlet" type="_QHroYMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_2mtvkMPgEfCaCpqO2ByMnQ" name="Water Outlet" type="_SGjv4MPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_2mtvkcPgEfCaCpqO2ByMnQ" name="Heating Inlet" type="_jIn7sMLOEfCqy_U9NU60Bg" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Port" xmi:id="_2muWoMPgEfCaCpqO2ByMnQ" name="SludgeOutlet" type="_rAO_MMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_0sIx4sPjEfCaCpqO2ByMnQ" name="boiler" type="_bL36MMMTEfCaCpqO2ByMnQ" aggregation="composite" association="_0sIK0MPjEfCaCpqO2ByMnQ">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_0sIx48PjEfCaCpqO2ByMnQ"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_0sJY8MPjEfCaCpqO2ByMnQ" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_6sOFAsPjEfCaCpqO2ByMnQ" name="condenser" type="_uDRngMPjEfCaCpqO2ByMnQ" aggregation="composite" association="_6sNd8MPjEfCaCpqO2ByMnQ">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_6sOFA8PjEfCaCpqO2ByMnQ"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_6sOsEMPjEfCaCpqO2ByMnQ" value="1"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_9q2ZUsPjEfCaCpqO2ByMnQ" name="valve" type="_utXGUMPjEfCaCpqO2ByMnQ" aggregation="composite" association="_9q1yQMPjEfCaCpqO2ByMnQ">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_9q3AYMPjEfCaCpqO2ByMnQ"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_9q3AYcPjEfCaCpqO2ByMnQ" value="1"/>
+          </ownedAttribute>
+          <ownedBehavior xmi:type="uml:StateMachine" xmi:id="_M6fK0MbaEfC6LqMQarudrQ" name="Distiller State Machine">
+            <region xmi:type="uml:Region" xmi:id="_Nh6-QMbaEfC6LqMQarudrQ" name="Root">
+              <transition xmi:type="uml:Transition" xmi:id="_gm8R4MbbEfC6LqMQarudrQ" name="InitToOff" source="_xVyqQMbaEfC6LqMQarudrQ" target="_1wcQoMbaEfC6LqMQarudrQ"/>
+              <transition xmi:type="uml:Transition" xmi:id="_lIDFkMbbEfC6LqMQarudrQ" name="OffToIdle" source="_1wcQoMbaEfC6LqMQarudrQ" target="_B-JjoMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_Erk9wMbcEfC6LqMQarudrQ" name="EvPowerOn" event="_Ef9joMbcEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_Kl61QMbcEfC6LqMQarudrQ" name="IdleToOff" source="_B-JjoMbbEfC6LqMQarudrQ" target="_1wcQoMbaEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_VMNegMbcEfC6LqMQarudrQ" name="EvPowerOff" event="_U-UzgMbcEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_ZzKbgMbcEfC6LqMQarudrQ" name="IdleToFilling" source="_B-JjoMbbEfC6LqMQarudrQ" target="_EmqeAMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_ffBLEMbcEfC6LqMQarudrQ" name="EvStartFilling" event="_fPN0gMbcEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_h2YrEMbcEfC6LqMQarudrQ" name="FillingToHeating" source="_EmqeAMbbEfC6LqMQarudrQ" target="_NVOJkMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_qzfI8MbcEfC6LqMQarudrQ" name="EvWaterLevelOK" event="_ql71IMbcEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_wbqSYMbcEfC6LqMQarudrQ" name="HeatingToCondensing" source="_NVOJkMbbEfC6LqMQarudrQ" target="_Ou7HcMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_6JQZEMbcEfC6LqMQarudrQ" name="EvBoilingTempReached" event="_4yrAoMbcEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_-hKNcMbcEfC6LqMQarudrQ" name="EvaporatingToCondensing" source="_Ou7HcMbbEfC6LqMQarudrQ" target="_SecGIMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_Dpwe8MbdEfC6LqMQarudrQ" name="EvEvaporationComplete" event="_GIPTkMbdEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_-8_N0MbcEfC6LqMQarudrQ" name="CondensingToResidueRemoval" source="_SecGIMbbEfC6LqMQarudrQ" target="_T1s0AMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_Ka6psMbdEfC6LqMQarudrQ" name="EvCondensationComplete" event="_Mk-tgMbdEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="__XlfIMbcEfC6LqMQarudrQ" name="ResidueRemovalToCooldown" source="_T1s0AMbbEfC6LqMQarudrQ" target="_a2TwAMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_UxmwsMbdEfC6LqMQarudrQ" name="EvResidueRemoved" event="_UIce8MbdEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="__7JfMMbcEfC6LqMQarudrQ" name="CooldownToIdle" source="_a2TwAMbbEfC6LqMQarudrQ" target="_B-JjoMbbEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_ZtO9MMbdEfC6LqMQarudrQ" name="EvCooldownComplete" event="_ZmHBgMbdEfC6LqMQarudrQ"/>
+              </transition>
+              <transition xmi:type="uml:Transition" xmi:id="_6APKgMbdEfC6LqMQarudrQ" name="Overheat" source="_NVOJkMbbEfC6LqMQarudrQ" target="_1wcQoMbaEfC6LqMQarudrQ">
+                <trigger xmi:type="uml:Trigger" xmi:id="_9p28kMbdEfC6LqMQarudrQ" name="EvOverheat" event="_U-UzgMbcEfC6LqMQarudrQ"/>
+              </transition>
+              <subvertex xmi:type="uml:Pseudostate" xmi:id="_xVyqQMbaEfC6LqMQarudrQ" name="Init"/>
+              <subvertex xmi:type="uml:State" xmi:id="_1wcQoMbaEfC6LqMQarudrQ" name="Off"/>
+              <subvertex xmi:type="uml:State" xmi:id="_B-JjoMbbEfC6LqMQarudrQ" name="Idle"/>
+              <subvertex xmi:type="uml:State" xmi:id="_EmqeAMbbEfC6LqMQarudrQ" name="Filling"/>
+              <subvertex xmi:type="uml:State" xmi:id="_NVOJkMbbEfC6LqMQarudrQ" name="Heating"/>
+              <subvertex xmi:type="uml:State" xmi:id="_Ou7HcMbbEfC6LqMQarudrQ" name="Evaporating"/>
+              <subvertex xmi:type="uml:State" xmi:id="_SecGIMbbEfC6LqMQarudrQ" name="Condensing"/>
+              <subvertex xmi:type="uml:State" xmi:id="_T1s0AMbbEfC6LqMQarudrQ" name="ResidueRemoval"/>
+              <subvertex xmi:type="uml:State" xmi:id="_a2TwAMbbEfC6LqMQarudrQ" name="Cooldown"/>
+            </region>
+          </ownedBehavior>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_tEiHUMPjEfCaCpqO2ByMnQ" name="Boiler">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_0ZjVoMP6EfCaCpqO2ByMnQ" name="WaterInlet" type="_QHroYMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_1NcQsMP6EfCaCpqO2ByMnQ" name="PurifiedWaterOutlet" type="_SGjv4MPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_8UxfwMP6EfCaCpqO2ByMnQ" name="HeatInlet" type="_jIn7sMLOEfCqy_U9NU60Bg" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_FBHk0MP7EfCaCpqO2ByMnQ" name="ResidueOutlet" type="_rAO_MMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+          </nestedClassifier>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_uDRngMPjEfCaCpqO2ByMnQ" name="Condenser">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_GAjDgMPlEfCaCpqO2ByMnQ" name="WaterInlet" type="_QHroYMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_nqoYgMPlEfCaCpqO2ByMnQ" name="PurifiedWaterInlet" type="_SGjv4MPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_8G4DIMP5EfCaCpqO2ByMnQ" name="WaterOutlet" type="_QHroYMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_jyQMMMP6EfCaCpqO2ByMnQ" name="PurifiedWaterOutlet" type="_SGjv4MPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+          </nestedClassifier>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_utXGUMPjEfCaCpqO2ByMnQ" name="Valve">
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_LtJX8MP7EfCaCpqO2ByMnQ" name="ResidueInlet" type="_rAO_MMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+            <ownedAttribute xmi:type="uml:Port" xmi:id="_STcWgMP7EfCaCpqO2ByMnQ" name="ResidueOutlet" type="_rAO_MMPhEfCaCpqO2ByMnQ" aggregation="composite"/>
+          </nestedClassifier>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_t9un4MPdEfCaCpqO2ByMnQ" name="ResidueOutlet">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_A-bRoMPeEfCaCpqO2ByMnQ" name="Residue" visibility="public"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_GWyykMPgEfCaCpqO2ByMnQ" memberEnd="_GWzZosPgEfCaCpqO2ByMnQ _GW0AssPgEfCaCpqO2ByMnQ">
+          <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_GWzZoMPgEfCaCpqO2ByMnQ" source="org.eclipse.papyrus">
+            <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_GWzZocPgEfCaCpqO2ByMnQ" key="nature" value="UML_Nature"/>
+          </eAnnotations>
+          <ownedEnd xmi:type="uml:Property" xmi:id="_GW0AssPgEfCaCpqO2ByMnQ" name="water distiller" type="_gWN4YMJ0EfCqy_U9NU60Bg" association="_GWyykMPgEfCaCpqO2ByMnQ"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_Hwz5gMPgEfCaCpqO2ByMnQ" memberEnd="_Hw0gksPgEfCaCpqO2ByMnQ _Hw1HocPgEfCaCpqO2ByMnQ">
+          <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_Hw0gkMPgEfCaCpqO2ByMnQ" source="org.eclipse.papyrus">
+            <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_Hw0gkcPgEfCaCpqO2ByMnQ" key="nature" value="UML_Nature"/>
+          </eAnnotations>
+          <ownedEnd xmi:type="uml:Property" xmi:id="_Hw1HocPgEfCaCpqO2ByMnQ" name="water distiller" type="_gWN4YMJ0EfCqy_U9NU60Bg" association="_Hwz5gMPgEfCaCpqO2ByMnQ"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_lFGoEMPiEfCaCpqO2ByMnQ" memberEnd="_lFHPIsPiEfCaCpqO2ByMnQ _lFH2McPiEfCaCpqO2ByMnQ">
+          <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_lFHPIMPiEfCaCpqO2ByMnQ" source="org.eclipse.papyrus">
+            <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_lFHPIcPiEfCaCpqO2ByMnQ" key="nature" value="UML_Nature"/>
+          </eAnnotations>
+          <ownedEnd xmi:type="uml:Property" xmi:id="_lFH2McPiEfCaCpqO2ByMnQ" name="water distiller" type="_gWN4YMJ0EfCqy_U9NU60Bg" association="_lFGoEMPiEfCaCpqO2ByMnQ"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_0sIK0MPjEfCaCpqO2ByMnQ" memberEnd="_0sIx4sPjEfCaCpqO2ByMnQ _0sJY8cPjEfCaCpqO2ByMnQ">
+          <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_0sIx4MPjEfCaCpqO2ByMnQ" source="org.eclipse.papyrus">
+            <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_0sIx4cPjEfCaCpqO2ByMnQ" key="nature" value="UML_Nature"/>
+          </eAnnotations>
+          <ownedEnd xmi:type="uml:Property" xmi:id="_0sJY8cPjEfCaCpqO2ByMnQ" name="distiller" type="_bL36MMMTEfCaCpqO2ByMnQ" association="_0sIK0MPjEfCaCpqO2ByMnQ"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_6sNd8MPjEfCaCpqO2ByMnQ" memberEnd="_6sOFAsPjEfCaCpqO2ByMnQ _6sOsEcPjEfCaCpqO2ByMnQ">
+          <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_6sOFAMPjEfCaCpqO2ByMnQ" source="org.eclipse.papyrus">
+            <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_6sOFAcPjEfCaCpqO2ByMnQ" key="nature" value="UML_Nature"/>
+          </eAnnotations>
+          <ownedEnd xmi:type="uml:Property" xmi:id="_6sOsEcPjEfCaCpqO2ByMnQ" name="distiller" type="_bL36MMMTEfCaCpqO2ByMnQ" association="_6sNd8MPjEfCaCpqO2ByMnQ"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_9q1yQMPjEfCaCpqO2ByMnQ" memberEnd="_9q2ZUsPjEfCaCpqO2ByMnQ _9q3AYsPjEfCaCpqO2ByMnQ">
+          <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_9q2ZUMPjEfCaCpqO2ByMnQ" source="org.eclipse.papyrus">
+            <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_9q2ZUcPjEfCaCpqO2ByMnQ" key="nature" value="UML_Nature"/>
+          </eAnnotations>
+          <ownedEnd xmi:type="uml:Property" xmi:id="_9q3AYsPjEfCaCpqO2ByMnQ" name="distiller" type="_bL36MMMTEfCaCpqO2ByMnQ" association="_9q1yQMPjEfCaCpqO2ByMnQ"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_3dLCMMP7EfCaCpqO2ByMnQ" name="Dirty Water" informationSource="_2mshcMPgEfCaCpqO2ByMnQ" informationTarget="_GAjDgMPlEfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_agNuMMP8EfCaCpqO2ByMnQ" name="Dirty Water" informationSource="_8G4DIMP5EfCaCpqO2ByMnQ" informationTarget="_0ZjVoMP6EfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_lJ1_UMP8EfCaCpqO2ByMnQ" name="Pure Water" informationSource="_1NcQsMP6EfCaCpqO2ByMnQ" informationTarget="_nqoYgMPlEfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_wDTcMMP8EfCaCpqO2ByMnQ" name="Heat" informationSource="_2mtvkcPgEfCaCpqO2ByMnQ" informationTarget="_8UxfwMP6EfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_53ZMcMP8EfCaCpqO2ByMnQ" name="Residue" informationSource="_FBHk0MP7EfCaCpqO2ByMnQ" informationTarget="_LtJX8MP7EfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_CZbe8MP9EfCaCpqO2ByMnQ" name="Residue" informationSource="_STcWgMP7EfCaCpqO2ByMnQ" informationTarget="_2mtvkMPgEfCaCpqO2ByMnQ _2muWoMPgEfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:InformationFlow" xmi:id="_MI84QMP9EfCaCpqO2ByMnQ" name="Pure Water" informationSource="_jyQMMMP6EfCaCpqO2ByMnQ" informationTarget="_2mtvkMPgEfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_Ef9joMbcEfC6LqMQarudrQ" name="PowerOn"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_U-UzgMbcEfC6LqMQarudrQ" name="PowerOff"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_fPN0gMbcEfC6LqMQarudrQ" name="WaterInserted"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_ql71IMbcEfC6LqMQarudrQ" name="WaterTankFull"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_4yrAoMbcEfC6LqMQarudrQ" name="TempAtBoilingPoint"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_GIPTkMbdEfC6LqMQarudrQ" name="EvaporationDone"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_Mk-tgMbdEfC6LqMQarudrQ" name="CondensationDone"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_UIce8MbdEfC6LqMQarudrQ" name="ResidueCleared"/>
+        <packagedElement xmi:type="uml:CallEvent" xmi:id="_ZmHBgMbdEfC6LqMQarudrQ" name="CooldownDone"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="_2GQScMWDEfCwhbsoT8a0WA" name="3 Measure of Effectiveness">
+        <packagedElement xmi:type="uml:Class" xmi:id="_j0Z2QMWEEfCwhbsoT8a0WA" name="Total Cost Per Distiller">
+          <ownedRule xmi:type="uml:Constraint" xmi:id="_VucLsMWFEfCwhbsoT8a0WA" name="const1" constrainedElement="_xBT4cL5dEfCdtY7n5Y8QwA">
+            <specification xmi:type="uml:Expression" xmi:id="_VucLscWFEfCwhbsoT8a0WA" name="totalCost=heatExchangerCost+boilerCost+valveCost+transportationCost" type="_SLxkIL5cEfCdtY7n5Y8QwA" symbol=""/>
+          </ownedRule>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_z8uksMWEEfCwhbsoT8a0WA" name="heatExchangerCost" type="_SLxkIL5cEfCdtY7n5Y8QwA"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_6i0H4MWEEfCwhbsoT8a0WA" name="boilerCost" type="_SLxkIL5cEfCdtY7n5Y8QwA"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_AEnjkMWFEfCwhbsoT8a0WA" name="valveCost" type="_SLxkIL5cEfCdtY7n5Y8QwA"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_glk34MWGEfCwhbsoT8a0WA" name="transportationCost" type="_SLxkIL5cEfCdtY7n5Y8QwA"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="_WpMHEMfSEfCFGvNhOg1T1g" name="4 Safety and Reliability">
+        <packagedElement xmi:type="uml:Class" xmi:id="_CCtgYMfUEfCFGvNhOg1T1g" name="Pre-Operation Diagnostic"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="_I4V7cMfUEfCFGvNhOg1T1g" name="Residue Disposal Cycle"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_ArF7QMfWEfCFGvNhOg1T1g" name="Allocate3" client="_I4V7cMfUEfCFGvNhOg1T1g" supplier="_utXGUMPjEfCaCpqO2ByMnQ"/>
+        <packagedElement xmi:type="uml:Abstraction" xmi:id="_DnlhkMfWEfCFGvNhOg1T1g" name="Allocate4" client="_CCtgYMfUEfCFGvNhOg1T1g" supplier="_bL36MMMTEfCaCpqO2ByMnQ"/>
+      </packagedElement>
+    </packagedElement>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YH0nkLy2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YH1OoLy2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#/"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJKrYLy2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJLScLy2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//activities"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Activities"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJLScby2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJLScry2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//allocations"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Allocations"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJL5gLy2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJL5gby2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//blocks"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Blocks"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJL5gry2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJL5g7y2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//constraintblocks"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_ConstraintBlocks"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJL5hLy2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJMgkLy2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//deprecatedelements"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_DeprecatedElements"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJMgkby2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJMgkry2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//modelelements"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_ModelElements"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJMgk7y2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJMglLy2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//portsandflows"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Ports_u0026Flows"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJNHoLy2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJNHoby2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//requirements"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Requirements"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_YJNusLy2EfCK2KvOHPpSsw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_YJNusby2EfCK2KvOHPpSsw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/uml2/5.0.0/UML/Profile/Standard#/"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://UML_PROFILES/Standard.profile.uml#_0"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_m-oVMMLUEfCqy_U9NU60Bg">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_m-o8QMLUEfCqy_U9NU60Bg" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="pathmap://PAPYRUS_ACTIONLANGUAGE_PROFILE/ActionLanguage-Profile.profile.uml#_Kv8EIKFXEeS_KNX0nfvIVQ"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://PAPYRUS_ACTIONLANGUAGE_PROFILE/ActionLanguage-Profile.profile.uml#ActionLanguage"/>
+    </profileApplication>
+  </uml:Model>
+  <Requirements:Requirement xmi:id="_z8hgwLy6EfCK2KvOHPpSsw" base_NamedElement="_z8UscLy6EfCK2KvOHPpSsw" id="MS.1" text="The client is a humanitarian organization dedicated to&#xD;&#xA;providing safe drinking water to parts of the world where it is not readily available.&#xD;&#xA;" base_Class="_z8UscLy6EfCK2KvOHPpSsw"/>
+  <Requirements:Requirement xmi:id="_CymkMLy7EfCK2KvOHPpSsw" base_NamedElement="_CyhrsLy7EfCK2KvOHPpSsw" id="MS.1.1" text="The client is a humanitarian organization dedicated to&#xD;&#xA;providing safe drinking water to parts of the world where it is not readily available." base_Class="_CyhrsLy7EfCK2KvOHPpSsw"/>
+  <Requirements:Requirement xmi:id="_UL050Ly7EfCK2KvOHPpSsw" base_NamedElement="_ULvaQLy7EfCK2KvOHPpSsw" id="MS.2" text="The client’s studies have shown sources of water generally available in these target&#xD;&#xA;areas of the world, but because of viral and bacterial contamination, it is seldom safe to drink." base_Class="_ULvaQLy7EfCK2KvOHPpSsw"/>
+  <Requirements:Requirement xmi:id="_6XAbcLy7EfCL7qcm6fYelw" base_NamedElement="_6WeP8Ly7EfCL7qcm6fYelw" id="MS.3" text="Since the cost of transporting water to these remote areas over the long term would be&#xD;&#xA;prohibitive, the decision was made by the client to pursue the development of an extremely simple, inexpensive water purifier." base_Class="_6WeP8Ly7EfCL7qcm6fYelw"/>
+  <Requirements:Requirement xmi:id="_GK114Ly8EfCL7qcm6fYelw" base_NamedElement="_GKwWULy8EfCL7qcm6fYelw" id="MS.4" text="Initial studies have indicated that filter-based approaches to water purification are not sustainable, because&#xD;&#xA;of the limited effective lifetime of low cost viral grade filters, and the &#xD;&#xA;high logistical cost of maintaining a ready supply of replacement filters in remote areas." base_Class="_GKwWULy8EfCL7qcm6fYelw"/>
+  <Requirements:Requirement xmi:id="_OAfjgLy8EfCL7qcm6fYelw" base_NamedElement="_OAcgMLy8EfCL7qcm6fYelw" id="MS.5" text="The client would like to explore the viability of developing and deploying a large number of&#xD;&#xA;extremely simple water distillers, of a common design which is both economical to build, and adaptable to use the&#xD;&#xA;variety of energy sources anticipated in remote areas. This project addresses the design and analysis of this water distiller system." base_Class="_OAcgMLy8EfCL7qcm6fYelw"/>
+  <Requirements:Requirement xmi:id="_Trv2ILy8EfCL7qcm6fYelw" base_NamedElement="_Trsy0Ly8EfCL7qcm6fYelw" id="MS.5.1" text="The client would like extremely simple water distillers economical and adaptable." base_Class="_Trsy0Ly8EfCL7qcm6fYelw"/>
+  <Requirements:Requirement xmi:id="_UFQiULy8EfCL7qcm6fYelw" base_NamedElement="_UFNfALy8EfCL7qcm6fYelw" id="MS.5.2" text="This project addresses the design and analysis of this water distiller system." base_Class="_UFNfALy8EfCL7qcm6fYelw"/>
+  <Requirements:Requirement xmi:id="_gTcWcLy8EfCL7qcm6fYelw" base_NamedElement="_gTZTILy8EfCL7qcm6fYelw" id="MS.6" text="The scope of this project will also be necessarily limited solely to the design of the distiller unit itself." base_Class="_gTZTILy8EfCL7qcm6fYelw"/>
+  <Blocks:Block xmi:id="_xTqJkL2VEfCp2fAkOKsMqQ" base_Class="_xTlREL2VEfCp2fAkOKsMqQ"/>
+  <Blocks:Block xmi:id="_3F8RQL2VEfCp2fAkOKsMqQ" base_Class="_3F51AL2VEfCp2fAkOKsMqQ"/>
+  <Blocks:Block xmi:id="_6Yp_ML2VEfCp2fAkOKsMqQ" base_Class="_6Yni8L2VEfCp2fAkOKsMqQ"/>
+  <Blocks:Block xmi:id="_9c5MQL2VEfCp2fAkOKsMqQ" base_Class="_9c3XEL2VEfCp2fAkOKsMqQ"/>
+  <Blocks:Block xmi:id="_AC160L2WEfCp2fAkOKsMqQ" base_Class="_ACzekL2WEfCp2fAkOKsMqQ"/>
+  <Blocks:Block xmi:id="_DAhM4L2WEfCp2fAkOKsMqQ" base_Class="_DAewoL2WEfCp2fAkOKsMqQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_iw7qgL2WEfCp2fAkOKsMqQ" base_InformationFlow="_iw5OQL2WEfCp2fAkOKsMqQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_dVsUYL2XEfCp2fAkOKsMqQ" base_InformationFlow="_dVp4IL2XEfCp2fAkOKsMqQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_k_G80L2XEfCp2fAkOKsMqQ" base_InformationFlow="_k_D5gL2XEfCp2fAkOKsMqQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_q8s8oL2XEfCp2fAkOKsMqQ" base_InformationFlow="_q8qgYL2XEfCp2fAkOKsMqQ"/>
+  <Blocks:ValueType xmi:id="_SL8jQL5cEfCdtY7n5Y8QwA" base_DataType="_SLxkIL5cEfCdtY7n5Y8QwA"/>
+  <Blocks:ValueType xmi:id="_hb9wsL5cEfCdtY7n5Y8QwA" base_DataType="_hb5fQL5cEfCdtY7n5Y8QwA"/>
+  <Blocks:ValueType xmi:id="_l-FRAL5cEfCdtY7n5Y8QwA" base_DataType="_l-A_kL5cEfCdtY7n5Y8QwA"/>
+  <Blocks:ValueType xmi:id="_pEEKgL5cEfCdtY7n5Y8QwA" base_DataType="_pEAgIL5cEfCdtY7n5Y8QwA"/>
+  <Blocks:Block xmi:id="_OQdIoL5dEfCdtY7n5Y8QwA" base_Class="_OQZeQL5dEfCdtY7n5Y8QwA"/>
+  <Allocations:AllocateActivityPartition xmi:id="_B4TOQL5fEfCdtY7n5Y8QwA" base_ActivityPartition="_B4Pj4L5fEfCdtY7n5Y8QwA"/>
+  <Allocations:AllocateActivityPartition xmi:id="_E10IQL5fEfCdtY7n5Y8QwA" base_ActivityPartition="_E1xE8L5fEfCdtY7n5Y8QwA"/>
+  <Requirements:Requirement xmi:id="_RfhnYMJoEfCqy_U9NU60Bg" base_NamedElement="_RfekEMJoEfCqy_U9NU60Bg" id="SSR-1" base_Class="_RfekEMJoEfCqy_U9NU60Bg"/>
+  <Requirements:Requirement xmi:id="_iExiYMJoEfCqy_U9NU60Bg" base_NamedElement="_iEt4AMJoEfCqy_U9NU60Bg" id="SSR-1.1" text="The distiller shall be able to receive water from an external source.&#xD;&#xA;" base_Class="_iEt4AMJoEfCqy_U9NU60Bg"/>
+  <Requirements:Requirement xmi:id="_2peVgMJoEfCqy_U9NU60Bg" base_NamedElement="_2pbSMMJoEfCqy_U9NU60Bg" id="SSR-1.2.1" text="The distiller must be able to receive and direct heat from a heat source" base_Class="_2pbSMMJoEfCqy_U9NU60Bg"/>
+  <Requirements:Requirement xmi:id="_3KzEcMJpEfCqy_U9NU60Bg" base_NamedElement="_3KwBIMJpEfCqy_U9NU60Bg" id="SSR-1.3" text="The water distilling units shall not cost more than 200 euros per unit." base_Class="_3KwBIMJpEfCqy_U9NU60Bg"/>
+  <Requirements:Requirement xmi:id="_AsmK0MJqEfCqy_U9NU60Bg" base_NamedElement="_AsjukMJqEfCqy_U9NU60Bg" id="SSR-1.4" text="The cost per unit of purified water shall not exceed the 0.10€/L." base_Class="_AsjukMJqEfCqy_U9NU60Bg"/>
+  <Requirements:Requirement xmi:id="_RkGTcMJqEfCqy_U9NU60Bg" base_NamedElement="_RkD3MMJqEfCqy_U9NU60Bg" id="SSR-1.5" text="The distilling water unit shall be remote controllable." base_Class="_RkD3MMJqEfCqy_U9NU60Bg"/>
+  <Blocks:Block xmi:id="_gWQ7sMJ0EfCqy_U9NU60Bg" base_Class="_gWN4YMJ0EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_PlIukMJ5EfCqy_U9NU60Bg" base_Port="_Pk7TMMJ5EfCqy_U9NU60Bg"/>
+  <Blocks:Block xmi:id="_rNB3oMJ5EfCqy_U9NU60Bg" base_Class="_rM_bYMJ5EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_pzI3EMJ6EfCqy_U9NU60Bg" base_Port="_pzGa0MJ6EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_1S10kMJ6EfCqy_U9NU60Bg" base_Port="_1SzYUMJ6EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_5cLBcMJ6EfCqy_U9NU60Bg" base_Port="_5cFh4MJ6EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_9wWzcMJ6EfCqy_U9NU60Bg" base_Port="_9wUXMMJ6EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_BdMRkMJ7EfCqy_U9NU60Bg" base_Port="_BdJ1UMJ7EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_FSUJAMJ7EfCqy_U9NU60Bg" base_Port="_FSOpcMJ7EfCqy_U9NU60Bg"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_Q3rGIMLJEfCqy_U9NU60Bg" base_Class="_Q3hVIMLJEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_Snon4MLJEfCqy_U9NU60Bg" base_Class="_SnmysMLJEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_LO8toMLKEfCqy_U9NU60Bg" base_Class="_LO64cMLKEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_N4aqQMLKEfCqy_U9NU60Bg" base_Class="_N4YOAMLKEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_qF3-gMLKEfCqy_U9NU60Bg" base_Port="_qF2JUMLKEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:ProxyPort xmi:id="_sk_sUsLKEfCqy_U9NU60Bg" base_Port="_sk6z0MLKEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_uRPLsMLKEfCqy_U9NU60Bg" base_Class="_uRMvcMLKEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:FlowProperty xmi:id="_6C3xQMLLEfCqy_U9NU60Bg" base_Property="_6CpHwMLLEfCqy_U9NU60Bg" direction="in"/>
+  <PortsAndFlows:FlowProperty xmi:id="_XhiOsMLMEfCqy_U9NU60Bg" base_Property="_XhfycMLMEfCqy_U9NU60Bg" direction="out"/>
+  <PortsAndFlows:FlowProperty xmi:id="_nS6cwMLMEfCqy_U9NU60Bg" base_Property="_nS4AgMLMEfCqy_U9NU60Bg" direction="in"/>
+  <PortsAndFlows:FlowProperty xmi:id="_yTRy4MLMEfCqy_U9NU60Bg" base_Property="_yTP9sMLMEfCqy_U9NU60Bg" direction="out"/>
+  <PortsAndFlows:FlowProperty xmi:id="_EYqD4MLNEfCqy_U9NU60Bg" base_Property="_EYnnoMLNEfCqy_U9NU60Bg" direction="in"/>
+  <Requirements:Requirement xmi:id="_T-tf0MLaEfCqy_U9NU60Bg" base_NamedElement="_T-p1cMLaEfCqy_U9NU60Bg" id="SSR-1.2.2" text="The system shall be able to maintain the incoming heat." base_Class="_T-p1cMLaEfCqy_U9NU60Bg"/>
+  <Requirements:Trace xmi:id="_2qzrcMLaEfCqy_U9NU60Bg" base_DirectedRelationship="_2p6TkMLaEfCqy_U9NU60Bg" base_Abstraction="_2p6TkMLaEfCqy_U9NU60Bg"/>
+  <Requirements:Trace xmi:id="_5jz44MLaEfCqy_U9NU60Bg" base_DirectedRelationship="_5jyDsMLaEfCqy_U9NU60Bg" base_Abstraction="_5jyDsMLaEfCqy_U9NU60Bg"/>
+  <Requirements:Trace xmi:id="_8857oMLaEfCqy_U9NU60Bg" base_DirectedRelationship="_884GcMLaEfCqy_U9NU60Bg" base_Abstraction="_884GcMLaEfCqy_U9NU60Bg"/>
+  <Requirements:Trace xmi:id="_9yWV4MLaEfCqy_U9NU60Bg" base_DirectedRelationship="_9yUgsMLaEfCqy_U9NU60Bg" base_Abstraction="_9yUgsMLaEfCqy_U9NU60Bg"/>
+  <Requirements:Trace xmi:id="_-92fsMLaEfCqy_U9NU60Bg" base_DirectedRelationship="_-91RkMLaEfCqy_U9NU60Bg" base_Abstraction="_-91RkMLaEfCqy_U9NU60Bg"/>
+  <Requirements:Trace xmi:id="__U4foMLaEfCqy_U9NU60Bg" base_DirectedRelationship="__U2qcMLaEfCqy_U9NU60Bg" base_Abstraction="__U2qcMLaEfCqy_U9NU60Bg"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_S1EUMML7EfCwvdfx8GDsNQ" base_Class="_S1CfAML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_qDm3YML7EfCwvdfx8GDsNQ" base_Class="_qDeUgML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_wBP6gML7EfCwvdfx8GDsNQ" base_Class="_wBOFUML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_yWFD4ML7EfCwvdfx8GDsNQ" base_Class="_yWD1wML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_1yYLoML7EfCwvdfx8GDsNQ" base_Port="_1yWWcML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_3MEicML7EfCwvdfx8GDsNQ" base_Port="_3MCtQML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_35xV8ML7EfCwvdfx8GDsNQ" base_Port="_35vgwML7EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_51v6cML7EfCwvdfx8GDsNQ" base_Port="_51uFQML7EfCwvdfx8GDsNQ"/>
+  <Blocks:Block xmi:id="_OW9p0ML-EfCwvdfx8GDsNQ" base_Class="_OW70oML-EfCwvdfx8GDsNQ"/>
+  <Blocks:Block xmi:id="_OhsTIML-EfCwvdfx8GDsNQ" base_Class="_Ohqd8ML-EfCwvdfx8GDsNQ"/>
+  <Blocks:Block xmi:id="_Or7NMML-EfCwvdfx8GDsNQ" base_Class="_Or5_EML-EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_v5TioML_EfCwvdfx8GDsNQ" base_Port="_v5RtcML_EfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_HUASgMMAEfCwvdfx8GDsNQ" base_InformationFlow="_HT-dUMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_TUOjIMMAEfCwvdfx8GDsNQ" base_Port="_TUMt8MMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_TpMGgMMAEfCwvdfx8GDsNQ" base_Port="_TpKRUMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_UEzEcMMAEfCwvdfx8GDsNQ" base_Port="_UExPQMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_cWf04MMAEfCwvdfx8GDsNQ" base_InformationFlow="_cWdYoMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_hYS60MMAEfCwvdfx8GDsNQ" base_Port="_hYRssMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_ozWXIMMAEfCwvdfx8GDsNQ" base_InformationFlow="_ozUh8MMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_tH0dAMMAEfCwvdfx8GDsNQ" base_Port="_tHyn0MMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_uLWWkMMAEfCwvdfx8GDsNQ" base_Port="_uLUhYMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_uefVAMMAEfCwvdfx8GDsNQ" base_Port="_ueeG4MMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_4pphcMMAEfCwvdfx8GDsNQ" base_InformationFlow="_4pnsQMMAEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_CHi_QMMBEfCwvdfx8GDsNQ" base_InformationFlow="_CHhKEMMBEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_HXCi8MMBEfCwvdfx8GDsNQ" base_Port="_HXAGsMMBEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_IE_1IMMBEfCwvdfx8GDsNQ" base_Port="_IE-nAMMBEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_WIoH8MMBEfCwvdfx8GDsNQ" base_InformationFlow="_WImSwMMBEfCwvdfx8GDsNQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_at-icMMBEfCwvdfx8GDsNQ" base_InformationFlow="_at8tQMMBEfCwvdfx8GDsNQ"/>
+  <Requirements:Satisfy xmi:id="_Gv4KYMMDEfCwvdfx8GDsNQ" base_DirectedRelationship="_GvxcsMMDEfCwvdfx8GDsNQ" base_Abstraction="_GvxcsMMDEfCwvdfx8GDsNQ"/>
+  <Blocks:Block xmi:id="_bL8LoMMTEfCaCpqO2ByMnQ" base_Class="_bL36MMMTEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_WBnCcMPcEfCaCpqO2ByMnQ" base_Port="_WBj_IMPcEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:InterfaceBlock xmi:id="_t9xrMMPdEfCaCpqO2ByMnQ" base_Class="_t9un4MPdEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:FlowProperty xmi:id="_A-eU8MPeEfCaCpqO2ByMnQ" base_Property="_A-bRoMPeEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_2muWocPgEfCaCpqO2ByMnQ" base_Port="_2mshcMPgEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_2mwL0MPgEfCaCpqO2ByMnQ" base_Port="_2mtvkMPgEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_2mwL0cPgEfCaCpqO2ByMnQ" base_Port="_2mtvkcPgEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_2mwy4MPgEfCaCpqO2ByMnQ" base_Port="_2muWoMPgEfCaCpqO2ByMnQ"/>
+  <Blocks:Block xmi:id="_tEkjkMPjEfCaCpqO2ByMnQ" base_Class="_tEiHUMPjEfCaCpqO2ByMnQ"/>
+  <Blocks:Block xmi:id="_uDS1oMPjEfCaCpqO2ByMnQ" base_Class="_uDRngMPjEfCaCpqO2ByMnQ"/>
+  <Blocks:Block xmi:id="_utY7gMPjEfCaCpqO2ByMnQ" base_Class="_utXGUMPjEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_GAk4sMPlEfCaCpqO2ByMnQ" base_Port="_GAjDgMPlEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_nqqNsMPlEfCaCpqO2ByMnQ" base_Port="_nqoYgMPlEfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_8G_X4MP5EfCaCpqO2ByMnQ" base_Port="_8G4DIMP5EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_jyVEsMP6EfCaCpqO2ByMnQ" base_Port="_jyQMMMP6EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_0ZnAAMP6EfCaCpqO2ByMnQ" base_Port="_0ZjVoMP6EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_1NfUAMP6EfCaCpqO2ByMnQ" base_Port="_1NcQsMP6EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_8U2YQMP6EfCaCpqO2ByMnQ" base_Port="_8UxfwMP6EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_FBMdUMP7EfCaCpqO2ByMnQ" base_Port="_FBHk0MP7EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_LtQssMP7EfCaCpqO2ByMnQ" base_Port="_LtJX8MP7EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ProxyPort xmi:id="_STfZ0MP7EfCaCpqO2ByMnQ" base_Port="_STcWgMP7EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_3dP6sMP7EfCaCpqO2ByMnQ" base_InformationFlow="_3dLCMMP7EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_agR_oMP8EfCaCpqO2ByMnQ" base_InformationFlow="_agNuMMP8EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_lJ5psMP8EfCaCpqO2ByMnQ" base_InformationFlow="_lJ1_UMP8EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_wDXtoMP8EfCaCpqO2ByMnQ" base_InformationFlow="_wDTcMMP8EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_53c20MP8EfCaCpqO2ByMnQ" base_InformationFlow="_53ZMcMP8EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_CZeiQMP9EfCaCpqO2ByMnQ" base_InformationFlow="_CZbe8MP9EfCaCpqO2ByMnQ"/>
+  <PortsAndFlows:ItemFlow xmi:id="_MJAioMP9EfCaCpqO2ByMnQ" base_InformationFlow="_MI84QMP9EfCaCpqO2ByMnQ"/>
+  <Requirements:Requirement xmi:id="_QVUCAMRgEfC9JdigXrQnZA" base_NamedElement="_QVPJgMRgEfC9JdigXrQnZA" id="SSR-1.2" text="The system shall employ heat based distilling as the client does not want a filter based approach." base_Class="_QVPJgMRgEfC9JdigXrQnZA"/>
+  <Requirements:Trace xmi:id="_ujX8EMRgEfC9JdigXrQnZA" base_DirectedRelationship="_ujScgMRgEfC9JdigXrQnZA" base_Abstraction="_ujScgMRgEfC9JdigXrQnZA"/>
+  <Requirements:Trace xmi:id="_-FQVkMRgEfC9JdigXrQnZA" base_DirectedRelationship="_-FLdEMRgEfC9JdigXrQnZA" base_Abstraction="_-FLdEMRgEfC9JdigXrQnZA"/>
+  <Requirements:Requirement xmi:id="_72-OMMRiEfCfiZ5kjMll5w" base_NamedElement="_72o3AMRiEfCfiZ5kjMll5w" base_Class="_72o3AMRiEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_ONEbwMRjEfCfiZ5kjMll5w" base_DirectedRelationship="_OM5coMRjEfCfiZ5kjMll5w" base_Abstraction="_OM5coMRjEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_OjR8UMRjEfCfiZ5kjMll5w" base_DirectedRelationship="_OjMcwMRjEfCfiZ5kjMll5w" base_Abstraction="_OjMcwMRjEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_PKWjYMRjEfCfiZ5kjMll5w" base_DirectedRelationship="_PKRD0MRjEfCfiZ5kjMll5w" base_Abstraction="_PKRD0MRjEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_Pl528MRjEfCfiZ5kjMll5w" base_DirectedRelationship="_Pl1lgMRjEfCfiZ5kjMll5w" base_Abstraction="_Pl1lgMRjEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_QFYoQMRjEfCfiZ5kjMll5w" base_DirectedRelationship="_QFU94MRjEfCfiZ5kjMll5w" base_Abstraction="_QFU94MRjEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_Qnq18MRjEfCfiZ5kjMll5w" base_DirectedRelationship="_QnnLkMRjEfCfiZ5kjMll5w" base_Abstraction="_QnnLkMRjEfCfiZ5kjMll5w"/>
+  <Requirements:Refine xmi:id="_yNumkMRjEfCfiZ5kjMll5w" base_DirectedRelationship="_yNpHAMRjEfCfiZ5kjMll5w" base_Abstraction="_yNpHAMRjEfCfiZ5kjMll5w"/>
+  <Requirements:Refine xmi:id="_zhrhwMRjEfCfiZ5kjMll5w" base_DirectedRelationship="_zhnQUMRjEfCfiZ5kjMll5w" base_Abstraction="_zhnQUMRjEfCfiZ5kjMll5w"/>
+  <Requirements:Trace xmi:id="_Vy4JMMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_VyiyAMSoEfCyua9XxYPlSQ" base_Abstraction="_VyiyAMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_Y45e8MSoEfCyua9XxYPlSQ" base_DirectedRelationship="_Y4xjIMSoEfCyua9XxYPlSQ" base_Abstraction="_Y4xjIMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_eJxisMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_eJsqMMSoEfCyua9XxYPlSQ" base_Abstraction="_eJsqMMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_fLrroMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_fLmMEMSoEfCyua9XxYPlSQ" base_Abstraction="_fLmMEMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_gvFYEMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_gu-qYMSoEfCyua9XxYPlSQ" base_Abstraction="_gu-qYMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_hw1I8MSoEfCyua9XxYPlSQ" base_DirectedRelationship="_hww3gMSoEfCyua9XxYPlSQ" base_Abstraction="_hww3gMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_h9mZoMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_h9hhIMSoEfCyua9XxYPlSQ" base_Abstraction="_h9hhIMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_iTOEUMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_iTJy4MSoEfCyua9XxYPlSQ" base_Abstraction="_iTJy4MSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_om63AMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_om1-gMSoEfCyua9XxYPlSQ" base_Abstraction="_om1-gMSoEfCyua9XxYPlSQ"/>
+  <Requirements:Trace xmi:id="_pzHkYMSoEfCyua9XxYPlSQ" base_DirectedRelationship="_pzEhEMSoEfCyua9XxYPlSQ" base_Abstraction="_pzEhEMSoEfCyua9XxYPlSQ"/>
+  <Blocks:Block xmi:id="_EKMHQMWEEfCwhbsoT8a0WA" base_Class="_EKCWQMWEEfCwhbsoT8a0WA"/>
+  <ConstraintBlocks:ConstraintBlock xmi:id="_j0hLAMWEEfCwhbsoT8a0WA" base_Class="_j0Z2QMWEEfCwhbsoT8a0WA"/>
+  <PortsAndFlows:ItemFlow xmi:id="_4ZK-AMWIEfCwhbsoT8a0WA" base_InformationFlow="_4ZH6sMWIEfCwhbsoT8a0WA"/>
+  <PortsAndFlows:ItemFlow xmi:id="_FIE5kMWJEfCwhbsoT8a0WA" base_InformationFlow="_FIB2QMWJEfCwhbsoT8a0WA"/>
+  <PortsAndFlows:ItemFlow xmi:id="_Id17gMWJEfCwhbsoT8a0WA" base_InformationFlow="_Id0GUMWJEfCwhbsoT8a0WA"/>
+  <PortsAndFlows:ItemFlow xmi:id="_LC4EEMWJEfCwhbsoT8a0WA" base_InformationFlow="_LC1n0MWJEfCwhbsoT8a0WA"/>
+  <PortsAndFlows:FlowProperty xmi:id="_RvjbcMfOEfCFGvNhOg1T1g" base_Property="_RvdU0MfOEfCFGvNhOg1T1g" direction="in"/>
+  <PortsAndFlows:FlowProperty xmi:id="_z7pRUMfOEfCFGvNhOg1T1g" base_Property="_z7m1EMfOEfCFGvNhOg1T1g" direction="out"/>
+  <PortsAndFlows:FlowProperty xmi:id="_6_d5YMfOEfCFGvNhOg1T1g" base_Property="_6_cEMMfOEfCFGvNhOg1T1g" direction="out"/>
+  <PortsAndFlows:FlowProperty xmi:id="_ByOmoMfPEfCFGvNhOg1T1g" base_Property="_ByK8QMfPEfCFGvNhOg1T1g" direction="out"/>
+  <Requirements:Requirement xmi:id="_CCyY4MfUEfCFGvNhOg1T1g" base_NamedElement="_CCtgYMfUEfCFGvNhOg1T1g" id="SR-01" text="The system must verify sensor integrity before enabling the heater. (Mitigates: Boiler Overheating)&#xD;&#xA;" base_Class="_CCtgYMfUEfCFGvNhOg1T1g"/>
+  <Requirements:Requirement xmi:id="_I4Y-wMfUEfCFGvNhOg1T1g" base_NamedElement="_I4V7cMfUEfCFGvNhOg1T1g" id="SR-02" text="The system must run a flush cycle after distillation. (Mitigates: Sediment Blockage)&#xD;&#xA;" base_Class="_I4V7cMfUEfCFGvNhOg1T1g"/>
+  <Allocations:Allocate xmi:id="_ArHwcMfWEfCFGvNhOg1T1g" base_DirectedRelationship="_ArF7QMfWEfCFGvNhOg1T1g" base_Abstraction="_ArF7QMfWEfCFGvNhOg1T1g"/>
+  <Allocations:Allocate xmi:id="_DnnWwMfWEfCFGvNhOg1T1g" base_DirectedRelationship="_DnlhkMfWEfCFGvNhOg1T1g" base_Abstraction="_DnlhkMfWEfCFGvNhOg1T1g"/>
+</xmi:XMI>

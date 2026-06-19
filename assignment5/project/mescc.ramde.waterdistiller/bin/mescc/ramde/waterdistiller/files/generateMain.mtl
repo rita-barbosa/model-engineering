@@ -1,0 +1,113 @@
+[comment encoding = UTF-8 /]
+[module generateMain('http://www.eclipse.org/uml2/5.0.0/UML', 'http://www.eclipse.org/papyrus/sysml/1.6/SysML')]
+
+
+[template public generateMain(aStateMachine : StateMachine)]
+
+[file (aStateMachine.classJavaFullFileName(), false, 'UTF-8')]
+package [aStateMachine.javaDefaultPackage()/];
+
+import org.jeasy.states.api.FiniteStateMachine;
+import org.jeasy.states.api.FiniteStateMachineException;
+import org.jeasy.states.api.State;
+import org.jeasy.states.api.Transition;
+import org.jeasy.states.core.FiniteStateMachineBuilder;
+import org.jeasy.states.core.StateBuilder;
+import org.jeasy.states.core.TransitionBuilder;
+import org.jeasy.states.api.AbstractEvent;
+import org.jeasy.states.api.EventHandler;
+import java.util.HashSet;
+import java.util.Scanner;
+import java.util.Set;
+import java.util.Date;
+
+public class [aStateMachine.className()/] {
+
+    public static void main(String['['/][']'/] args) throws FiniteStateMachineException {
+
+		[for (r : Region | aStateMachine.region)]
+		    [for (s : Vertex | r.subvertex)]
+			State [s.cleanedName()/] = new StateBuilder().name("[s.cleanedName()/]").build();
+		    [/for]
+
+	        Set<State> states = new HashSet<>();
+			[for (s : Vertex | r.subvertex)]
+			states.add([s.cleanedName()/]);
+			[/for]
+
+			[for (t : Transition | r.transition)]
+        	Transition [t.cleanedName()/] = new TransitionBuilder()
+            .name("[t.name/]")
+            .sourceState([t.source.cleanedName()/])
+            [for (trig : Trigger | t.trigger)]
+			.eventType([trig.name/].class)
+            [if (trig.event <> null)]
+            .eventHandler(new [trig.event.name/]())
+            [/if]
+			[/for]
+            .targetState([t.target.cleanedName()/])
+            .build();
+
+        	[/for]
+
+			FiniteStateMachine fsm = new FiniteStateMachineBuilder(states, [r.initialStateName()/])
+	        [for (t : Transition | r.transition)]
+	            .registerTransition([t.cleanedName()/])
+	        [/for]
+	            .build();
+			Scanner scanner = new Scanner(System.in);
+	        System.out.println("Initial state: " + fsm.getCurrentState().getName());
+	        System.out.println("Commands: type event name or 'q' to quit");
+	
+	        while (true) {
+	            String input = scanner.nextLine().trim();
+	            if (input.equalsIgnoreCase("q")) {
+	                System.out.println("Exiting...");
+	                break;
+	            }
+	
+	            switch (input.toLowerCase()) {
+				[for (e : Event | r.transition->collect(t | t.trigger)->flatten()->collect(tr | tr.event)->asSet())]
+				    case "[e.name/]":
+				        fsm.fire(new [e.name/]());
+				        break;
+				[/for]
+	                default:
+	                    System.out.println("Unknown event: " + input);
+	            }
+	
+	            System.out.println("Current state: " + fsm.getCurrentState().getName());
+	        }
+	    }
+	}
+			
+		[/for]
+[/file]
+[/template]
+
+
+[query protected javaDefaultPackage(aStateMachine : StateMachine) : String =
+    'org.jeasy.states.statemachine'
+/]
+
+[query protected className(aStateMachine : StateMachine) : String =
+    aStateMachine.name.replaceAll('[^a-zA-Z0-9]', '').replaceAll(' ', '')
+/]
+
+[query protected classJavaFileName(aStateMachine : StateMachine) : String =
+    aStateMachine.className().concat('.java')
+/]
+
+[query protected classJavaFullFileName(aStateMachine : StateMachine) : String =
+    '/'.concat(aStateMachine.javaDefaultPackage().replaceAll('\\.', '/')).concat('/').concat(aStateMachine.classJavaFileName())
+/]
+
+
+[query protected cleanedName(s : NamedElement) : String =
+    s.name.replaceAll('[^a-zA-Z0-9]', '').toLowerCase()
+/]
+
+[query protected initialStateName(r : Region) : String =
+    r.subvertex->asSequence()->select(s | s.oclIsKindOf(Pseudostate) and s.oclAsType(Pseudostate).kind.toString() = 'initial')->first().cleanedName()
+/]
+

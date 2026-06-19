@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="generate" name="mescc.ramde.waterdistiller">
+    <property name="ECLIPSE_HOME" value="../../../eclipse/modeling-2024-06/eclipse"/>
+    <property name="ECLIPSE_WORKSPACE" value="../.."/>
+
+    <!-- The classpath with only the dependencies used by the project -->
+    <path id="mescc.ramde.waterdistiller.libraryclasspath">
+        <pathelement location="${ECLIPSE_WORKSPACE}/mescc.ramde.waterdistiller/bin"/>
+    </path>
+
+    <path id="mescc.ramde.waterdistiller.classpath">
+        <path refid="mescc.ramde.waterdistiller.libraryclasspath"/>
+    </path>
+
+    <!-- The classpath with only the jars available in the plugin folder of Eclipse -->
+    <path id="mescc.ramde.waterdistiller.libraryclasspath.alljars">
+        <pathelement location="../mescc.ramde.waterdistiller/bin"/>
+        <fileset dir="${ECLIPSE_HOME}/plugins/" includes="*.jar"/>
+    </path>
+
+    <path id="mescc.ramde.waterdistiller.classpath.alljars">
+        <path refid="mescc.ramde.waterdistiller.libraryclasspath.alljars"/>
+    </path>
+
+    <!-- The default task with the jars used by this project -->
+    <target name="generate">
+        <java classname="mescc.ramde.waterdistiller.main.Generate" classpathref="mescc.ramde.waterdistiller.classpath">
+            <arg value="${model}"/>
+            <arg value="${target}"/>
+        </java>
+    </target>
+
+    <!--
+        In case of problem you can also try with all the jar available in your Eclipse
+        Keep in mind that having two versions of the same jar can create problems
+    -->
+    <target name="generate.alljars">
+        <java classname="mescc.ramde.waterdistiller.main.Generate" classpathref="mescc.ramde.waterdistiller.classpath">
+            <arg value="${model}"/>
+            <arg value="${target}"/>
+        </java>
+    </target>
+</project>

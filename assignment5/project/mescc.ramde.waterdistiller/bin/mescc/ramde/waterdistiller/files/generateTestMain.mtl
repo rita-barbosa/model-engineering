@@ -1,0 +1,98 @@
+[comment encoding = UTF-8 /]
+[module generateTestMain('http://www.eclipse.org/uml2/5.0.0/UML', 'http://www.eclipse.org/papyrus/sysml/1.6/SysML')]
+
+[template public generateTestMain(aStateMachine : StateMachine)]
+
+[file (aStateMachine.classJavaFullFileName(), false, 'UTF-8')]
+package [aStateMachine.javaDefaultPackage()/];
+
+import org.jeasy.states.api.FiniteStateMachine;
+import org.jeasy.states.api.FiniteStateMachineException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class [aStateMachine.name.replaceAll(' ', '')/]Test {
+
+    private FiniteStateMachine fsm;
+
+    @BeforeEach
+    public void setup() throws FiniteStateMachineException {
+   [for (r : Region | aStateMachine.region)]
+	    [for (s : Vertex | r.subvertex)]
+		State [s.cleanedName()/] = new StateBuilder().name("[s.cleanedName()/]").build();
+	    [/for]
+
+        Set<State> states = new HashSet<>();
+		[for (s : Vertex | r.subvertex)]
+		states.add([s.cleanedName()/]);
+		[/for]
+
+		[for (t : Transition | r.transition)]
+    	Transition [t.cleanedName()/] = new TransitionBuilder()
+        .name("[t.name/]")
+        .sourceState([t.source.cleanedName()/])
+        [for (trig : Trigger | t.trigger)]
+		.eventType([trig.name/].class)
+        [if (trig.event <> null)]
+        .eventHandler(new [trig.event.name/]())
+        [/if]
+		[/for]
+        .targetState([t.target.cleanedName()/])
+        .build();
+
+    	[/for]
+
+		fsm = new FiniteStateMachineBuilder(states, [r.initialStateName()/])
+        [for (t : Transition | r.transition)]
+            .registerTransition([t.cleanedName()/])
+        [/for]
+            .build();
+	[/for]
+    }
+
+    @Test
+    public void testInitialState() {
+        assertEquals("[initialStateName(aStateMachine.region->asSequence()->first())/]", fsm.getCurrentState().getName());
+    }
+
+[for (r : Region | aStateMachine.region)]
+    [for (t : Transition | r.transition->asSequence())]
+    @Test
+    public void test_[t.cleanedName()/]() throws FiniteStateMachineException {
+    	[for (tr : Trigger | t.trigger)]
+    	fsm.fire(new [tr.name/]());
+    	[/for]
+        assertEquals("[t.target.cleanedName()/]", fsm.getCurrentState().getName());
+	}
+	[/for]
+[/for]
+
+}
+[/file]
+[/template]
+
+
+[query protected javaDefaultPackage(aStateMachine : StateMachine) : String =
+    'org.jeasy.states.statemachine.tests'
+/]
+
+[query protected className(aStateMachine : StateMachine) : String =
+    aStateMachine.name.replaceAll('[^a-zA-Z0-9]', '').replaceAll(' ', '')
+/]
+
+[query protected classJavaFileName(aStateMachine : StateMachine) : String =
+    aStateMachine.className().concat('Test.java')
+/]
+
+[query protected classJavaFullFileName(aStateMachine : StateMachine) : String =
+    '/'.concat(aStateMachine.javaDefaultPackage().replaceAll('\\.', '/')).concat('/').concat(aStateMachine.classJavaFileName())
+/]
+
+[query protected cleanedName(s : NamedElement) : String =
+    s.name.replaceAll('[^a-zA-Z0-9]', '').toLowerCase()
+/]
+
+[query protected initialStateName(r : Region) : String =
+    r.subvertex->asSequence()->select(s | s.oclIsKindOf(Pseudostate) and s.oclAsType(Pseudostate).kind.toString() = 'initial')->first().cleanedName()
+/]

@@ -1,0 +1,47 @@
+[comment encoding = UTF-8 /]
+[module generateEvent('http://www.eclipse.org/uml2/5.0.0/UML', 'http://www.eclipse.org/papyrus/sysml/1.6/SysML')]
+
+
+[template public generateEvent(aStateMachine : StateMachine)]
+
+[for (r : Region | aStateMachine.region)]
+    [for (t : Transition | r.transition)]
+        [for (tr : Trigger | t.trigger)]
+[file (tr.classJavaFullFileName(), false, 'UTF-8')]
+package [tr.javaDefaultPackage()/];
+
+import org.jeasy.states.api.AbstractEvent;
+
+public class [tr.name/] extends AbstractEvent {
+
+    public [tr.name/]() {
+        super("[tr.name/]");
+    }
+
+    protected [tr.name/](String name) {
+        super(name);
+    }
+
+}
+[/file]
+        [/for]
+    [/for]
+[/for]
+[/template]
+
+[query protected javaDefaultPackage(t : Trigger) : String =
+    'org.jeasy.states.statemachine'
+/]
+
+[query protected className(t : Trigger) : String =
+    t.name.replaceAll('[^a-zA-Z0-9]', '').replaceAll(' ', '')
+/]
+
+[query protected classJavaFileName(t : Trigger) : String =
+    t.className().concat('.java')
+/]
+
+
+[query protected classJavaFullFileName(t : Trigger) : String =
+    '/'.concat(t.javaDefaultPackage().replaceAll('\\.', '/')).concat('/').concat(t.classJavaFileName())
+/]
