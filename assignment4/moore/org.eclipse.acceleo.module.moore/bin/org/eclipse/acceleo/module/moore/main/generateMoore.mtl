@@ -1,0 +1,13 @@
+[comment encoding = UTF-8 /]
+[module generateMoore('http://www.example.org/moorestatemachine')]
+
+[import org::eclipse::acceleo::module::moore::files::generateJava /]
+[import org::eclipse::acceleo::module::moore::files::generatePlantUML /]
+
+[template public generateMoore(aMooreStateMachine : MooreStateMachine)]
+[comment @main/]
+
+[aMooreStateMachine.generatePlantUML()/]
+[aMooreStateMachine.generateJava()/]
+
+[/template]

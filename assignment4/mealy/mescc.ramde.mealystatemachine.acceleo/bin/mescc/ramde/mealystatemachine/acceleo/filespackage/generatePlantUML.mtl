@@ -1,0 +1,23 @@
+[comment encoding = UTF-8 /]
+[module generatePlantUML('http://www.example.org/mealystatemachine')]
+
+[template public generatePlantUML(aMealyStateMachine : MealyStateMachine)]
+[file (aMealyStateMachine.name.concat('Mealy.puml'), false, 'UTF-8')]
+
+@startuml
+
+[for (s : State | aMealyStateMachine.states) separator('\n')]
+state "[s.name/]" as [s.name.replaceAll(' ', '').replaceAll('-', '')/]
+[/for]
+
+['['/]*[']'/] --> [aMealyStateMachine.states->select(s | s.isInitialNode = true)->first().name.replaceAll(' ', '').replaceAll('-', '')/]
+
+[for (t : Transition | aMealyStateMachine.transitions) separator('\n')]
+[t.source.name.replaceAll(' ', '').replaceAll('-', '')/] --> [t.target.name.replaceAll(' ', '').replaceAll('-', '')/] : [t.event.name/]/[t.output.name/]
+[/for]
+
+@enduml
+
+
+[/file]
+[/template]

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mealystatemachine:MealyStateMachine
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:mealystatemachine="http://www.example.org/mealystatemachine"
+    name="Light State Machine">
+  <states outgoing="//@transitions.0"
+      incoming="//@transitions.1 //@transitions.2 //@transitions.3"
+      name="Light Off"
+      isInitialNode="true"/>
+  <states outgoing="//@transitions.1 //@transitions.4"
+      incoming="//@transitions.0 //@transitions.6"
+      name="Light On - Dimmed"
+      isInitialNode="false"/>
+  <states outgoing="//@transitions.2 //@transitions.5"
+      incoming="//@transitions.4"
+      name="Light On - Medium"
+      isInitialNode="false"/>
+  <states outgoing="//@transitions.3 //@transitions.6"
+      incoming="//@transitions.5"
+      name="Light On - Bright"
+      isInitialNode="false"/>
+  <transitions
+      event="//@events.1"
+      source="//@states.0"
+      target="//@states.1"
+      output="//@outputs.1"
+      name="ON_pressed/brightnessLow (Dimmed)"/>
+  <transitions
+      event="//@events.0"
+      source="//@states.1"
+      target="//@states.0"
+      output="//@outputs.0"
+      name="OFF_pressed/brightnessOff (Dimmed)"/>
+  <transitions
+      event="//@events.0"
+      source="//@states.2"
+      target="//@states.0"
+      output="//@outputs.0"
+      name="OFF_pressed/brightnessOff (Medium)"/>
+  <transitions
+      event="//@events.0"
+      source="//@states.3"
+      target="//@states.0"
+      output="//@outputs.0"
+      name="OFF_pressed/brightnessOff (Bright)"/>
+  <transitions
+      event="//@events.1"
+      source="//@states.1"
+      target="//@states.2"
+      output="//@outputs.2"
+      name="ON_pressed/brightnessMedium"/>
+  <transitions
+      event="//@events.1"
+      source="//@states.2"
+      target="//@states.3"
+      output="//@outputs.3"
+      name="ON_pressed/brightnessHigh"/>
+  <transitions
+      event="//@events.1"
+      source="//@states.3"
+      target="//@states.1"
+      output="//@outputs.1"
+      name="ON_pressed/brightnessLow (Bright)"/>
+  <events trasnsitions="//@transitions.1 //@transitions.2 //@transitions.3"
+      name="OFF_pressed"/>
+  <events trasnsitions="//@transitions.0 //@transitions.4 //@transitions.5 //@transitions.6"
+      name="ON_pressed"/>
+  <outputs transitions="//@transitions.1 //@transitions.2 //@transitions.3"
+      name="BrightnessOff"/>
+  <outputs transitions="//@transitions.0 //@transitions.6"
+      name="BrightnessLow"/>
+  <outputs transitions="//@transitions.4"
+      name="BrightnessMedium"/>
+  <outputs transitions="//@transitions.5"
+      name="BrightnessHigh"/>
+</mealystatemachine:MealyStateMachine>

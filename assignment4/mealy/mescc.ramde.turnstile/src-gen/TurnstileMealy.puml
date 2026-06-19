@@ -1,0 +1,20 @@
+
+@startuml
+
+state "Locked" as Locked
+
+state "Unlocked" as Unlocked
+
+[*] --> Locked
+
+Locked --> Unlocked : CoinEvent/Unlock
+
+Locked --> Locked : PushEvent/Lock
+
+Unlocked --> Locked : PushEvent/Lock
+
+Unlocked --> Unlocked : CoinEvent/Unlock
+
+@enduml
+
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moorestatemachine:MooreStateMachine xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:moorestatemachine="http://www.example.org/moorestatemachine">
+  <states outgoing="//@transition.0 //@transition.1" incoming="//@transition.1 //@transition.4" name="State0" isInitialNode="true" output="//@output.0"/>
+  <states outgoing="//@transition.2" incoming="//@transition.0" name="State1" isInitialNode="false" output="//@output.1"/>
+  <states outgoing="//@transition.3" incoming="//@transition.2" name="State2" isInitialNode="false" output="//@output.2"/>
+  <states outgoing="//@transition.4" incoming="//@transition.3" name="State3" isInitialNode="false" output="//@output.3"/>
+  <transition source="//@states.0" target="//@states.1" name="Trans1" event="//@event.1"/>
+  <transition source="//@states.0" target="//@states.0" name="Trans2" event="//@event.0"/>
+  <transition source="//@states.1" target="//@states.2" name="Trans3" event="//@event.0"/>
+  <transition source="//@states.2" target="//@states.3" name="Trans4" event="//@event.0"/>
+  <transition source="//@states.3" target="//@states.0" name="Trnas5" event="//@event.0"/>
+  <event transitions="//@transition.1 //@transition.2 //@transition.3 //@transition.4" name="TimeExpired"/>
+  <event transitions="//@transition.0" name="PedestrianButton"/>
+  <output name="CarGreen-PedestrianRed" states="//@states.0"/>
+  <output name="CarYellow-PedestrianRed" states="//@states.1"/>
+  <output name="CarRed-PedestrianGreen" states="//@states.2"/>
+  <output name="CarRed-PedestrianFlashingGreen" states="//@states.3"/>
+</moorestatemachine:MooreStateMachine>

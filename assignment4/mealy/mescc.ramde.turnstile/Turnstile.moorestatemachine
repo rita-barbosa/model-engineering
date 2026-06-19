@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moorestatemachine:MooreStateMachine xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:moorestatemachine="http://www.example.org/moorestatemachine">
+  <states outgoing="//@transition.0 //@transition.1" incoming="//@transition.1 //@transition.2" name="Locked" isInitialNode="true" output="//@output.1"/>
+  <states outgoing="//@transition.2 //@transition.3" incoming="//@transition.0 //@transition.3" name="Unlocked" isInitialNode="false" output="//@output.0"/>
+  <transition source="//@states.0" target="//@states.1" name="Unlock" event="//@event.0"/>
+  <transition source="//@states.0" target="//@states.0" name="PushLocked" event="//@event.1"/>
+  <transition source="//@states.1" target="//@states.0" name="Lock" event="//@event.1"/>
+  <transition source="//@states.1" target="//@states.1" name="CoinUnlocked" event="//@event.0"/>
+  <event transitions="//@transition.0 //@transition.3" name="CoinEvent"/>
+  <event transitions="//@transition.1 //@transition.2" name="PushEvent"/>
+  <output name="Unlock" states="//@states.1"/>
+  <output name="Lock" states="//@states.0"/>
+</moorestatemachine:MooreStateMachine>

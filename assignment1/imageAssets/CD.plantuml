@@ -1,0 +1,84 @@
+@startuml
+
+
+top to bottom direction
+skinparam linetype ortho
+
+class AbstractEvent {
+  # AbstractEvent(String): 
+  # AbstractEvent(): 
+  # timestamp: long
+  # name: String
+  + toString(): String
+}
+interface Event << interface >> {
+   name: String
+   timestamp: long
+}
+interface EventHandler<E> << interface >> {
+  + handleEvent(E): void
+}
+interface FiniteStateMachine << interface >> {
+  + fire(Event): State
+   initialState: State
+   lastEvent: Event
+   transitions: Set<Transition>
+   lastTransition: Transition
+   finalStates: Set<State>
+   states: Set<State>
+   currentState: State
+}
+
+class FiniteStateMachineImpl {
+  ~ FiniteStateMachineImpl(Set<State>, State): 
+  - initialState: State
+  - lastTransition: Transition
+  - transitions: Set<Transition>
+  - finalStates: Set<State>
+  - states: Set<State>
+  - currentState: State
+  - lastEvent: Event
+  ~ registerFinalState(State): void
+  + fire(Event): State
+  ~ registerTransition(Transition): void
+}
+interface State << interface >> {
+   getName(): String
+   getEventHandler() : EventHandler
+}
+
+class StateImpl<E> {
+  + StateImpl(): 
+  - eventHandler: EventHandler<E>
+  - name: String
+  + hashCode(): int
+  + equals(Object): boolean
+}
+interface Transition << interface >> {
+   getName(): String
+   getEventType() : Class<Event>
+   getEventHandler() : EventHandler
+   getTargetState() : State
+   getSourceState() : State
+}
+
+class TransitionImpl<E> {
+  + TransitionImpl(): 
+  - name: String
+  - eventHandler: EventHandler<E>
+  - sourceState: State
+  - eventType: Class<E>
+  - targetState: State
+  + equals(Object): boolean
+  + hashCode(): int
+  + toString(): String
+}
+
+AbstractEvent                  -[#008200,dashed]-^  Event                         
+EventHandler                   -[#595959,dashed]->  Event                         
+FiniteStateMachineImpl         -[#008200,dashed]-^  FiniteStateMachine            
+StateImpl                      -[#595959,dashed]->  Event                         
+StateImpl                      -[#008200,dashed]-^  State                         
+TransitionImpl                 -[#595959,dashed]->  Event                         
+TransitionImpl                 -[#008200,dashed]-^  Transition                    
+@enduml

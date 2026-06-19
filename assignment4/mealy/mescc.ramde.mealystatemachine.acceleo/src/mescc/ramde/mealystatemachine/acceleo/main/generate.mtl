@@ -1,0 +1,13 @@
+[module generate('http://www.example.org/mealystatemachine')]
+
+[import mescc::ramde::mealystatemachine::acceleo::filespackage::generatePlantUML/]
+[import mescc::ramde::mealystatemachine::acceleo::filespackage::generateJava/]
+
+[template public generateElement(aMealyStateMachine : MealyStateMachine)]
+[comment @main /]
+
+[aMealyStateMachine.generatePlantUML()/]
+
+[aMealyStateMachine.generateJava()/]
+
+[/template]

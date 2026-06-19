@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moorestatemachine:MooreStateMachine xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:moorestatemachine="http://www.example.org/moorestatemachine">
+  <states outgoing="//@transition.0" incoming="//@transition.3 //@transition.4 //@transition.5" name="LightOff" isInitialNode="true" output="//@output.0"/>
+  <states outgoing="//@transition.1 //@transition.3" incoming="//@transition.0 //@transition.6" name="Light On - Dimmed" isInitialNode="false" output="//@output.1"/>
+  <states outgoing="//@transition.2 //@transition.4" incoming="//@transition.1" name="Light On - Medium" isInitialNode="false" output="//@output.2"/>
+  <states outgoing="//@transition.5 //@transition.6" incoming="//@transition.2" name="Light On - Bright" isInitialNode="false" output="//@output.3"/>
+  <transition source="//@states.0" target="//@states.1" name="On (Initial)" event="//@event.0"/>
+  <transition source="//@states.1" target="//@states.2" name="On (Medium)" event="//@event.0"/>
+  <transition source="//@states.2" target="//@states.3" name="On (Bright)" event="//@event.0"/>
+  <transition source="//@states.1" target="//@states.0" name="Off (Dimmed)" event="//@event.1"/>
+  <transition source="//@states.2" target="//@states.0" name="Off (Medium)" event="//@event.1"/>
+  <transition source="//@states.3" target="//@states.0" name="Off (Bright)" event="//@event.1"/>
+  <transition source="//@states.3" target="//@states.1" name="On (Dimmed)" event="//@event.0"/>
+  <event name="On_pressed"/>
+  <event name="Off_pressed"/>
+  <output name="BrightnessOff" states="//@states.0"/>
+  <output name="BrightnessLow" states="//@states.1"/>
+  <output name="BrightnessMedium" states="//@states.2"/>
+  <output name="BrightnessHigh" states="//@states.3"/>
+</moorestatemachine:MooreStateMachine>

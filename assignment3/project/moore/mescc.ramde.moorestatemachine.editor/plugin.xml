@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated moorestatemachine -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="mescc.ramde.moorestatemachine.presentation.MoorestatemachineModelWizardID"
+            name="%_UI_MoorestatemachineModelWizard_label"
+            class="mescc.ramde.moorestatemachine.presentation.MoorestatemachineModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/MoorestatemachineModelFile.gif">
+         <description>%_UI_MoorestatemachineModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated moorestatemachine -->
+      <editor
+            id="mescc.ramde.moorestatemachine.presentation.MoorestatemachineEditorID"
+            name="%_UI_MoorestatemachineEditor_label"
+            icon="icons/full/obj16/MoorestatemachineModelFile.gif"
+            extensions="moorestatemachine"
+            class="mescc.ramde.moorestatemachine.presentation.MoorestatemachineEditor"
+            contributorClass="mescc.ramde.moorestatemachine.presentation.MoorestatemachineActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>

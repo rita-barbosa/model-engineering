@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="moorestatemachine" nsURI="http://www.example.org/moorestatemachine"
+    nsPrefix="moorestatemachine">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="MooreStateMachine">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="UniqueStateNames UniqueTransitionNames UniqueEventNames UniqueOutputNames AllStatesHaveIncomingTransition SingleInitialState"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="UniqueStateNames" value="&#xA;&#x9;&#x9;&#x9;self.states->isUnique(s | s.name)"/>
+      <details key="UniqueTransitionNames" value="&#xA;&#x9;&#x9;&#x9;self.transition->isUnique(t | t.name)"/>
+      <details key="UniqueEventNames" value="&#xA;&#x9;&#x9;&#x9;self.event->isUnique(e | e.name)"/>
+      <details key="UniqueOutputNames" value="&#xA;&#x9;&#x9;&#x9;self.output->isUnique(o | o.name)"/>
+      <details key="AllStatesHaveIncomingTransition" value="&#xA;&#x9;&#x9;&#x9;self.states->forAll(s |&#xA;&#x9;&#x9;&#x9;&#x9;s.isInitialNode = true or&#xA;&#x9;&#x9;&#x9;&#x9;self.transition->exists(t | t.target = s)&#xA;&#x9;&#x9;&#x9;)"/>
+      <details key="SingleInitialState" value="&#xA;&#x9;&#x9;&#x9;self.states->select(s | s.isInitialNode = true)->size() = 1"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="states" lowerBound="2"
+        upperBound="-1" eType="#//State" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="transition" lowerBound="1"
+        upperBound="-1" eType="#//Transition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="event" lowerBound="1" upperBound="-1"
+        eType="#//Event" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="output" lowerBound="1"
+        upperBound="-1" eType="#//Output" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="State">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NameNotEmpty NameMinLength NameStartsUppercase"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NameNotEmpty" value="&#xA;&#x9;&#x9;&#x9;not self.name.oclIsUndefined() and self.name &lt;> ''"/>
+      <details key="NameMinLength" value="&#xA;&#x9;&#x9;&#x9;self.name.size() >= 3"/>
+      <details key="NameStartsUppercase" value="&#xA;&#x9;&#x9;&#x9;self.name.substring(1,1) = self.name.substring(1,1).toUpper()"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="outgoing" upperBound="-1"
+        eType="#//Transition" eOpposite="#//Transition/source"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="incoming" upperBound="-1"
+        eType="#//Transition" eOpposite="#//Transition/target"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isInitialNode" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="output" lowerBound="1"
+        eType="#//Output" eOpposite="#//Output/states"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Transition">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NameNotEmpty NameMinLength NameStartsUppercase ValidEndpoints"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NameNotEmpty" value="&#xA;&#x9;&#x9;&#x9;not self.name.oclIsUndefined() and self.name &lt;> ''"/>
+      <details key="NameMinLength" value="&#xA;&#x9;&#x9;&#x9;self.name.size() >= 3"/>
+      <details key="NameStartsUppercase" value="&#xA;&#x9;&#x9;&#x9;self.name.substring(1,1) = self.name.substring(1,1).toUpper()"/>
+      <details key="ValidEndpoints" value="&#xA;&#x9;&#x9;&#x9;not self.source.oclIsUndefined() and not self.target.oclIsUndefined() and self.source &lt;> self.target"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="source" lowerBound="1"
+        eType="#//State" eOpposite="#//State/outgoing"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="target" lowerBound="1"
+        eType="#//State" eOpposite="#//State/incoming"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="event" eType="#//Event"
+        eOpposite="#//Event/transitions"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Event">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NameNotEmpty NameMinLength NameStartsUppercase"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NameNotEmpty" value="&#xA;&#x9;&#x9;&#x9;not self.name.oclIsUndefined() and self.name &lt;> ''"/>
+      <details key="NameMinLength" value="&#xA;&#x9;&#x9;&#x9;self.name.size() >= 3"/>
+      <details key="NameStartsUppercase" value="&#xA;&#x9;&#x9;&#x9;self.name.substring(1,1) = self.name.substring(1,1).toUpper()"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="transitions" lowerBound="1"
+        upperBound="-1" eType="#//Transition" eOpposite="#//Transition/event"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Output">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NameNotEmpty NameMinLength NameStartsUppercase"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NameNotEmpty" value="&#xA;&#x9;&#x9;&#x9;not self.name.oclIsUndefined() and self.name &lt;> ''"/>
+      <details key="NameMinLength" value="&#xA;&#x9;&#x9;&#x9;self.name.size() >= 3"/>
+      <details key="NameStartsUppercase" value="&#xA;&#x9;&#x9;&#x9;self.name.substring(1,1) = self.name.substring(1,1).toUpper()"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="states" lowerBound="1"
+        upperBound="-1" eType="#//State" eOpposite="#//State/output"/>
+  </eClassifiers>
+</ecore:EPackage>

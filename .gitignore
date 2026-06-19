@@ -1,0 +1,6 @@
+# .gitignore
+# Ignore Eclipse and EMF build artifacts
+*/bin/
+*.class
+*.log
+*.tmp

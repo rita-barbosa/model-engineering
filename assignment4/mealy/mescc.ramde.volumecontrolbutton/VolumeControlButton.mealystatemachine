@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mealystatemachine:MealyStateMachine xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:mealystatemachine="http://www.example.org/mealystatemachine" name="VolumeControlButton">
+  <states outgoing="//@transitions.0 //@transitions.1" incoming="//@transitions.1 //@transitions.3 //@transitions.8 //@transitions.9 //@transitions.10" name="NoVolume" isInitialNode="true"/>
+  <states outgoing="//@transitions.2 //@transitions.3 //@transitions.8" incoming="//@transitions.0 //@transitions.5" name="MinVolume" isInitialNode="false"/>
+  <states outgoing="//@transitions.4 //@transitions.5 //@transitions.9" incoming="//@transitions.2 //@transitions.7" name="MediumVolume" isInitialNode="false"/>
+  <states outgoing="//@transitions.6 //@transitions.7 //@transitions.10" incoming="//@transitions.4 //@transitions.6" name="MaxVolume" isInitialNode="false"/>
+  <transitions event="//@events.0" source="//@states.0" target="//@states.1" output="//@outputs.0" name="Trans1"/>
+  <transitions event="//@events.1" source="//@states.0" target="//@states.0" output="//@outputs.2" name="Trans2"/>
+  <transitions event="//@events.0" source="//@states.1" target="//@states.2" output="//@outputs.0" name="Trans3"/>
+  <transitions event="//@events.1" source="//@states.1" target="//@states.0" output="//@outputs.1" name="Trans4"/>
+  <transitions event="//@events.0" source="//@states.2" target="//@states.3" output="//@outputs.0" name="Trans5"/>
+  <transitions event="//@events.1" source="//@states.2" target="//@states.1" output="//@outputs.1" name="Trans6"/>
+  <transitions event="//@events.0" source="//@states.3" target="//@states.3" output="//@outputs.2" name="Trans7"/>
+  <transitions event="//@events.1" source="//@states.3" target="//@states.2" output="//@outputs.1" name="Trans8"/>
+  <transitions event="//@events.2" source="//@states.1" target="//@states.0" output="//@outputs.3" name="Trans9"/>
+  <transitions event="//@events.2" source="//@states.2" target="//@states.0" output="//@outputs.3" name="Trans10"/>
+  <transitions event="//@events.2" source="//@states.3" target="//@states.0" output="//@outputs.3" name="Trans11"/>
+  <events trasnsitions="//@transitions.0 //@transitions.2 //@transitions.4 //@transitions.6" name="VolumeUp"/>
+  <events trasnsitions="//@transitions.1 //@transitions.3 //@transitions.5 //@transitions.7" name="VolumeDown"/>
+  <events trasnsitions="//@transitions.8 //@transitions.9 //@transitions.10" name="Mute"/>
+  <outputs transitions="//@transitions.0 //@transitions.2 //@transitions.4" name="Increase"/>
+  <outputs transitions="//@transitions.3 //@transitions.5 //@transitions.7" name="Decrease"/>
+  <outputs transitions="//@transitions.1 //@transitions.6" name="Beep"/>
+  <outputs transitions="//@transitions.8 //@transitions.9 //@transitions.10" name="MuteVolume"/>
+</mealystatemachine:MealyStateMachine>

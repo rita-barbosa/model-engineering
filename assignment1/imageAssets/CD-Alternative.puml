@@ -1,0 +1,60 @@
+@startuml
+top to bottom direction
+skinparam linetype ortho
+
+' -------------------------
+' Base FSM abstraction
+' -------------------------
+interface FiniteStateMachine << interface >> {
+  + fire(Event): State
+  + addState(State): void
+  + addTransition(Transition): void
+   currentState: State
+   initialState: State
+}
+
+' -------------------------
+' Generic FSM implementation
+' -------------------------
+class FiniteStateMachineImpl {
+  - currentState: State
+  - initialState: State
+  - transitions: Set<Transition>
+  - finalStates: Set<State>
+  - lastEvent: Event
+  - lastTransition: Transition
+  + fire(Event): State
+  + addState(State): void
+  + addTransition(Transition): void
+}
+
+' -------------------------
+' Moore FSM
+' -------------------------
+class MooreFiniteStateMachineImpl {
+  - stateOutputs: Map<State, EventHandler<Event>>
+  + fire(Event): State
+  + addState(State): void
+  + addTransition(Transition): void
+  + setOutput(State, EventHandler<Event>): void
+}
+
+' -------------------------
+' Mealy FSM
+' -------------------------
+class MealyFiniteStateMachineImpl {
+  - transitionOutputs: Map<Transition, EventHandler<Event>>
+  + fire(Event): State
+  + addState(State): void
+  + addTransition(Transition): void
+  + setOutput(Transition, EventHandler<Event>): void
+}
+
+' -------------------------
+' Relationships
+' -------------------------
+FiniteStateMachineImpl -[#008200,dashed]-^ FiniteStateMachine
+MooreFiniteStateMachineImpl -[#008200,dashed]-^ FiniteStateMachine
+MealyFiniteStateMachineImpl -[#008200,dashed]-^ FiniteStateMachine
+
+@enduml

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/mescc.ramde.moorestatemachine/src-gen" creationIcons="false"
+    editDirectory="/mescc.ramde.moorestatemachine.edit/src-gen" editorDirectory="/mescc.ramde.moorestatemachine.editor/src-gen"
+    modelPluginID="mescc.ramde.moorestatemachine" modelName="Moorestatemachine" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    codeFormatting="true" importerID="org.eclipse.emf.importer.ecore" complianceLevel="22.0"
+    copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>moorestatemachine.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="Moorestatemachine" basePackage="mescc.ramde" disposableProviderFactory="true"
+      ecorePackage="moorestatemachine.ecore#/">
+    <genClasses ecoreClass="moorestatemachine.ecore#//MooreStateMachine">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//MooreStateMachine/states"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//MooreStateMachine/transition"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//MooreStateMachine/event"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//MooreStateMachine/output"/>
+    </genClasses>
+    <genClasses ecoreClass="moorestatemachine.ecore#//State">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//State/outgoing"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//State/incoming"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute moorestatemachine.ecore#//State/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute moorestatemachine.ecore#//State/isInitialNode"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//State/output"/>
+    </genClasses>
+    <genClasses ecoreClass="moorestatemachine.ecore#//Transition">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//Transition/source"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//Transition/target"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute moorestatemachine.ecore#//Transition/name"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//Transition/event"/>
+    </genClasses>
+    <genClasses ecoreClass="moorestatemachine.ecore#//Event">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//Event/transitions"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute moorestatemachine.ecore#//Event/name"/>
+    </genClasses>
+    <genClasses ecoreClass="moorestatemachine.ecore#//Output">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute moorestatemachine.ecore#//Output/name"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference moorestatemachine.ecore#//Output/states"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

@@ -1,0 +1,37 @@
+
+@startuml
+
+(*) --> LightOff
+
+state "LightOff" {
+    :BrightnessOff;
+}
+
+state "Light On - Dimmed" {
+    :BrightnessLow;
+}
+
+state "Light On - Medium" {
+    :BrightnessMedium;
+}
+
+state "Light On - Bright" {
+    :BrightnessHigh;
+}
+
+"LightOff" --> "Light On - Dimmed" : invalid
+
+"Light On - Dimmed" --> "Light On - Medium" : invalid
+
+"Light On - Medium" --> "Light On - Bright" : invalid
+
+"Light On - Dimmed" --> "LightOff" : invalid
+
+"Light On - Medium" --> "LightOff" : invalid
+
+"Light On - Bright" --> "LightOff" : invalid
+
+"Light On - Bright" --> "Light On - Dimmed" : invalid
+
+@enduml
+

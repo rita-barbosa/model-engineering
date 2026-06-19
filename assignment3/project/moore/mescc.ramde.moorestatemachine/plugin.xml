@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated moorestatemachine -->
+      <package
+            uri="http://www.example.org/moorestatemachine"
+            class="mescc.ramde.moorestatemachine.MoorestatemachinePackage"
+            genModel="model/moorestatemachine.genmodel"/>
+   </extension>
+
+</plugin>

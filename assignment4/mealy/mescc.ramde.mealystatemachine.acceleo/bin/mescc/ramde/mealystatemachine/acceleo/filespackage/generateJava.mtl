@@ -1,0 +1,109 @@
+[comment encoding = UTF-8 /]
+[module generateJava('http://www.example.org/mealystatemachine')]
+
+[template public generateJava(aMealyStateMachine : MealyStateMachine)]
+[file (aMealyStateMachine.classJavaFullFileName(), false, 'UTF-8')]
+package [aMealyStateMachine.javaDefaultPackage()/];
+
+import org.jeasy.states.api.FiniteStateMachine;
+import org.jeasy.states.api.FiniteStateMachineException;
+import org.jeasy.states.api.State;
+import org.jeasy.states.api.Transition;
+import org.jeasy.states.core.FiniteStateMachineBuilder;
+import org.jeasy.states.core.StateBuilder;
+import org.jeasy.states.core.TransitionBuilder;
+import org.jeasy.states.api.EventHandler;
+import java.util.HashSet;
+import java.util.Scanner;
+import java.util.Set;
+import java.util.Date;
+
+public class [aMealyStateMachine.className()/] {
+
+    public static void main(String['['/][']'/] args) throws FiniteStateMachineException {
+
+        [for (s : State | aMealyStateMachine.states)]
+        State [s.cleanedName()/] = new StateBuilder()
+            .name("[s.name/]")
+            .build();
+        [/for]
+
+        Set<State> states = new HashSet<>();
+        [for (s : State | aMealyStateMachine.states)]
+        states.add([s.cleanedName()/]);
+        [/for]
+
+        [for (t : Transition | aMealyStateMachine.transitions)]
+        Transition [t.cleanedName()/] = new TransitionBuilder()
+            .name("[t.name/]")
+            .sourceState([t.source.cleanedName()/])
+            .eventType([t.event.name/].class)
+            [if (t.output <> null)]
+            .eventHandler(new [t.output.name/]())
+            [/if]
+            .targetState([t.target.cleanedName()/])
+            .build();
+        [/for]
+
+        FiniteStateMachine fsm = new FiniteStateMachineBuilder(states, [aMealyStateMachine.initialStateName()/])
+        [for (t : Transition | aMealyStateMachine.transitions)]
+            .registerTransition([t.cleanedName()/])
+        [/for]
+            .build();
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Initial state: " + fsm.getCurrentState().getName());
+        System.out.println("Commands: type event name or 'q' to quit");
+
+        while (true) {
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("q")) {
+                System.out.println("Exiting...");
+                break;
+            }
+
+            switch (input.toLowerCase()) {
+            [for (e : Event | aMealyStateMachine.events)]
+                case "[e.name.toLowerCase()/]":
+                    fsm.fire(new [e.name/]());
+                    break;
+            [/for]
+                default:
+                    System.out.println("Unknown event: " + input);
+            }
+
+            System.out.println("Current state: " + fsm.getCurrentState().getName());
+        }
+    }
+}
+[/file]
+[/template]
+
+
+[query protected javaDefaultPackage(aMealyStateMachine : MealyStateMachine) : String =
+    'org.jeasy.states.samples.'.concat(aMealyStateMachine.name.toLowerCase().replaceAll('[^a-zA-Z0-9]', ''))
+/]
+
+[query protected className(aMealyStateMachine : MealyStateMachine) : String =
+    aMealyStateMachine.name.replaceAll('[^a-zA-Z0-9]', '').replaceAll(' ', '').concat('Mealy')
+/]
+
+[query protected classJavaFileName(aMealyStateMachine : MealyStateMachine) : String =
+    aMealyStateMachine.className().concat('.java')
+/]
+
+[query protected classJavaFullFileName(aMealyStateMachine : MealyStateMachine) : String =
+    '/'.concat(aMealyStateMachine.javaDefaultPackage().replaceAll('\\.', '/')).concat('/').concat(aMealyStateMachine.classJavaFileName())
+/]
+
+[query protected cleanedName(s : State) : String =
+    s.name.replaceAll('[^a-zA-Z0-9]', '').toLowerCase()
+/]
+
+[query protected cleanedName(t : Transition) : String =
+    t.name.replaceAll('[^a-zA-Z0-9]', '').toLowerCase()
+/]
+
+[query protected initialStateName(aMealyStateMachine : MealyStateMachine) : String =
+    aMealyStateMachine.states->select(s | s.isInitialNode = true)->first().cleanedName()
+/]

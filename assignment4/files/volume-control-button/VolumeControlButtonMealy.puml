@@ -1,0 +1,38 @@
+
+@startuml
+
+state "NoVolume" as NoVolume
+
+state "MinVolume" as MinVolume
+
+state "MediumVolume" as MediumVolume
+
+state "MaxVolume" as MaxVolume
+
+[*] --> NoVolume
+
+NoVolume --> MinVolume : VolumeUp/Increase
+
+NoVolume --> NoVolume : VolumeDown/Beep
+
+MinVolume --> MediumVolume : VolumeUp/Increase
+
+MinVolume --> NoVolume : VolumeDown/Decrease
+
+MediumVolume --> MaxVolume : VolumeUp/Increase
+
+MediumVolume --> MinVolume : VolumeDown/Decrease
+
+MaxVolume --> MaxVolume : VolumeUp/Beep
+
+MaxVolume --> MediumVolume : VolumeDown/Decrease
+
+MinVolume --> NoVolume : Mute/MuteVolume
+
+MediumVolume --> NoVolume : Mute/MuteVolume
+
+MaxVolume --> NoVolume : Mute/MuteVolume
+
+@enduml
+
+

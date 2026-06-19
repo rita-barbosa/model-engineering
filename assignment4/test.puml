@@ -1,0 +1,21 @@
+@startuml
+
+state "Light Off" as LightOff
+state "Light On - Dimmed" as Dimmed
+state "Light On - Medium" as Medium
+state "Light On - Bright" as Bright
+
+[*] --> LightOff
+
+LightOff --> Dimmed : ON_pressed / brightnessLow
+
+Dimmed --> LightOff : OFF_pressed / brightnessOff
+Dimmed --> Medium : ON_pressed / brightnessMedium
+
+Medium --> LightOff : OFF_pressed / brightnessOff
+Medium --> Bright : ON_pressed / brightnessHigh
+
+Bright --> LightOff : OFF_pressed / brightnessOff
+Bright --> Dimmed : ON_pressed / brightnessLow
+@enduml
+

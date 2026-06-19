@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mealystatemachine:MealyStateMachine xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:mealystatemachine="http://www.example.org/mealystatemachine" name="Turnstile">
+  <states outgoing="//@transitions.0 //@transitions.1" incoming="//@transitions.1 //@transitions.2" name="Locked" isInitialNode="true"/>
+  <states outgoing="//@transitions.2 //@transitions.3" incoming="//@transitions.0 //@transitions.3" name="Unlocked" isInitialNode="false"/>
+  <transitions event="//@events.0" source="//@states.0" target="//@states.1" output="//@outputs.0" name="Unlock"/>
+  <transitions event="//@events.1" source="//@states.0" target="//@states.0" output="//@outputs.1" name="PushLocked"/>
+  <transitions event="//@events.1" source="//@states.1" target="//@states.0" output="//@outputs.1" name="Lock"/>
+  <transitions event="//@events.0" source="//@states.1" target="//@states.1" output="//@outputs.0" name="CoinUnlocked"/>
+  <events trasnsitions="//@transitions.0 //@transitions.3" name="CoinEvent"/>
+  <events trasnsitions="//@transitions.1 //@transitions.2" name="PushEvent"/>
+  <outputs transitions="//@transitions.0 //@transitions.3" name="Unlock"/>
+  <outputs transitions="//@transitions.1 //@transitions.2" name="Lock"/>
+</mealystatemachine:MealyStateMachine>

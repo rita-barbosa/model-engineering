@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: %pluginName
+Bundle-SymbolicName: mescc.ramde.moorestatemachine.edit;singleton:=true
+Automatic-Module-Name: mescc.ramde.moorestatemachine.edit
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .
+Bundle-Activator: mescc.ramde.moorestatemachine.provider.MoorestatemachineEditPlugin$Implementation
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Export-Package: mescc.ramde.moorestatemachine.provider
+Require-Bundle: org.eclipse.core.runtime,
+ mescc.ramde.moorestatemachine;visibility:=reexport,
+ org.eclipse.emf.edit;visibility:=reexport
+Bundle-ActivationPolicy: lazy
